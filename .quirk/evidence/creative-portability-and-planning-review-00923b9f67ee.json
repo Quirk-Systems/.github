@@ -1,0 +1,90 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.creative-portability-and-planning-review.00923b9f67ee",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "45abd75aeea6681f0b3b04fa63e865037620e474",
+    "commit": "00923b9f67ee146e0400ae58f1f4aea9d9af3f0f",
+    "changed_paths": [
+      "docs/governance/CREATIVE_PORTABILITY.md",
+      "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "docs/todos/2026-09-20-living-document-rollout.md",
+      "docs/todos/2026-10-03-workspace-portfolio-plans.md"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.creative-portability-and-planning-review.00923b9f67ee",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The five-path subject contains a proposed creative portability practice and four renewed planning records. The reviews record the missed checkpoint, landed and closed work, owner decisions and dated follow-ups. Strict validation found zero stale records among five. The governance suite passed 233 tests. The local validation entrypoint passed its executed checks, including Ruff and offline zizmor. Optional actionlint was unavailable during this run. Owner disposition and creative fidelity require separate evidence.",
+      "evidence_paths": [
+        "docs/governance/CREATIVE_PORTABILITY.md",
+        "docs/intentions/2026-09-20-evidence-first-planning.md",
+        "docs/roadmaps/2026-09-20-org-control-plane.md",
+        "docs/todos/2026-09-20-living-document-rollout.md",
+        "docs/todos/2026-10-03-workspace-portfolio-plans.md"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/governance/CREATIVE_PORTABILITY.md",
+      "state": "present",
+      "git_blob": "d87666d1489916fe33e075d933bd7d56aae4faac",
+      "sha256": "sha256:cccbd620c2bdae902fa836245173867355d18d57775c8492599098c6cb6d854a"
+    },
+    {
+      "path": "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "state": "present",
+      "git_blob": "12930dcb47e6145ab6f24768c382741af2b5de61",
+      "sha256": "sha256:5c879b2cc230a31e0727f1e3d5778db92beae0409b95a468ef34830be28191f4"
+    },
+    {
+      "path": "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "state": "present",
+      "git_blob": "83ff47347f365bd7743b1c2daea35e9c64223991",
+      "sha256": "sha256:2495cc479891f01f734c5bad9bac7255221bf76540e241497e3076c4b122ac51"
+    },
+    {
+      "path": "docs/todos/2026-09-20-living-document-rollout.md",
+      "state": "present",
+      "git_blob": "41fda5110b6caa3db84a4c7d766c9d21a7c10ea9",
+      "sha256": "sha256:3d32bd3694e2b69a3fb55142892994bbfe7961fa0f93dc10c2a9db1d0bde70cc"
+    },
+    {
+      "path": "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "state": "present",
+      "git_blob": "49d621c3b611e34f14391dc5ff31be3d37c1b871",
+      "sha256": "sha256:11b4c9dc9bbb7b9e3298f359545608975c971189dc63d2da26d69e8fa8fa6d9f"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python scripts/validate_living_docs.py --strict",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check 45abd75aeea6681f0b3b04fa63e865037620e474..00923b9f67ee146e0400ae58f1f4aea9d9af3f0f",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "scripts/validate.sh",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-05T21:13:24Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:c03e1790f3159fe094d8a3ca70b7750fc40967e5dfd4dc2c673dae70c692eaa5"
+}
