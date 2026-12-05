@@ -35,6 +35,11 @@
     {"id":"registry.preference","name":"Preference Graph","kind":"registry","definition":"Canonical preference graph and scoring substrate for personalization decisions.","parent":"core.quirk","aliases":["Quirk Preference Core"],"status":"canonical"},
     {"id":"feed.quirk","name":"Quirk Feed","kind":"system_component","definition":"Aggregation surface for Quirk data feed entries and derived knowledge streams.","parent":"system.quirk","aliases":[],"status":"canonical"},
     {"id":"realm","name":"Realm","kind":"context_type","definition":"A live contextual operating environment; not a synonym for ontology, taxonomy or organization.","parent":"system.quirk","aliases":[],"status":"canonical"},
-    {"id":"ritual","name":"Ritual","kind":"sequence_type","definition":"A structured repeatable sequence of Quirk operations.","parent":"system.quirk","aliases":[],"status":"canonical"}
+    {"id":"ritual","name":"Ritual","kind":"sequence_type","definition":"A structured repeatable sequence of Quirk operations.","parent":"system.quirk","aliases":[],"status":"canonical"},
+    {"id":"concept.discovery.zero","name":"Quirk Zero","kind":"concept","definition":"Voluntary exploration without an established objective, prior preference personalization or commitment. Applicable rules and rights remain.","parent":"system.quirk","aliases":[],"status":"canonical"},
+    {"id":"concept.discovery.wonder","name":"Wonder","kind":"concept","definition":"Curiosity toward something worth noticing or investigating, independent of task completion, purchase or preference formation.","parent":"system.quirk","aliases":[],"status":"canonical"},
+    {"id":"concept.discovery.wandering","name":"Wandering","kind":"concept","definition":"Participant-directed exploration without a required destination, with the freedom to change direction or leave.","parent":"system.quirk","aliases":[],"status":"canonical"},
+    {"id":"concept.discovery.echoes","name":"Echoes","kind":"concept","definition":"Attributed correspondence between meanings or mechanisms across contexts, preserving differences, uncertainty and provenance.","parent":"concept.projection","aliases":[],"status":"canonical"},
+    {"id":"concept.evaluation.unfinished-value","name":"Unfinished Value","kind":"concept","definition":"Recognize and separately assess reusable portions of incomplete work without changing the original outcome or disposition.","parent":"system.quirk","aliases":[],"status":"canonical"}
   ]
 }
