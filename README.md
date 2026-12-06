@@ -16,18 +16,41 @@ revision, nothing more.
 | Path | What lives there |
 | --- | --- |
 | `AGENTS.md`, `CLAUDE.md`, `.claude/` | Instructions every agent reads first; Claude Code settings, guard hook, skill shims |
-| `agents/`, `.github/skills/`, `prompt-packs/` | Org-level Copilot profiles, canonical skills, the eleven-move prompt pack |
+| [Agents](agents/), [skills](.github/skills/), [prompt pack](prompt-packs/quirk/README.md) | Org-level Copilot profiles, canonical skills, the eleven-move prompt pack |
 | `.quirk/registry.json` | The Quirk concept registry: the semantic source of truth |
 | `.quirk/repositories.json` → `docs/PORTFOLIO.md` | Portfolio registry and its generated projection, including observed-but-unclassified repositories |
 | `.quirk/schemas/` | Closed JSON Schemas: evidence receipts, governed decisions, repository manifests, portfolio, artifact manifests, dataset cards, design tokens, agent tasks |
 | `.quirk/evidence/`, `.quirk/decisions/`, `.quirk/agent-tasks/` | Exact-range receipts, decision records, agent task contracts |
-| `.quirk/design/tokens.json` | Candidate design-token source (contract owned here; visuals owned by `quirk-design`) |
+| [Design tokens](.quirk/design/tokens.json) | Candidate values for color, type, spacing, corners, and motion. This repository owns the contract and `quirk-design` owns visual implementation. |
 | `.github/workflows/` | Self-applied checks and `reusable-*` workflows for consumer repositories |
 | `scripts/`, `tests/` | Standard-library validators and their unit tests |
 | `templates/`, `datasets/` | Brief, plan, ADR, move-receipt, intention, goal, roadmap, todo, artifact, dataset-card, and agent-task templates; dataset cards |
 | `docs/` | Strategy, semantic governance, evidence binding, interoperability, reusable workflows, agent operating model, autonomous operations, design system |
 | `docs/intentions/`, `docs/goals/`, `docs/roadmaps/`, `docs/todos/` | Living documents: each names the head it observed, its owner, and its review dates; `scripts/validate_living_docs.py` reports the ones that lapse |
-| `profile/` | The public organization profile |
+| [Organization profile](profile/README.md) | Overview of Quirk Systems and its public repositories |
+
+## Use design tokens in a project
+
+To style a document, interface, or slide deck, start with the semantic names in
+the [design contract](docs/design/DESIGN_SYSTEM.md). For example,
+`--quirk-color-text-default` pairs with `--quirk-color-surface-default`.
+The [token schema](.quirk/schemas/design-tokens.schema.json) describes the
+source format.
+
+From a clean checkout of a reviewed commit, generate a stylesheet with its
+source revision in the header.
+
+```sh
+mkdir -p build
+python scripts/design_tokens.py validate .quirk/design/tokens.json && {
+  printf '/* Source: Quirk-Systems/.github @ %s */\n' "$(git rev-parse HEAD)"
+  python scripts/design_tokens.py emit-css .quirk/design/tokens.json --prefix quirk
+} > build/quirk-tokens.css
+```
+
+Copy `build/quirk-tokens.css` to the consuming project. When updating the pin,
+regenerate the file from the new revision. For non-CSS consumers, `emit-json`
+returns the resolved names, types, and values.
 
 ## Consume a reusable workflow
 
