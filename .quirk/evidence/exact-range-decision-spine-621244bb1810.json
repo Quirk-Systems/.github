@@ -1,0 +1,154 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.exact-range-decision-spine.621244bb1810",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "45abd75aeea6681f0b3b04fa63e865037620e474",
+    "commit": "621244bb18104ad6ac6a5918d2d44be9caf8b8bf",
+    "changed_paths": [
+      ".quirk/evidence/default-branch-baseline-790d025b22bc.json",
+      ".quirk/evidence/default-branch-name-4864d9c968c0.json",
+      ".quirk/evidence/planning-records-ruleset-rollout-02a86f69253f.json",
+      "docs/governance/OWNER_ACTIVATION_INPUTS.md",
+      "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+      "docs/governance/REUSABLE_WORKFLOWS.md",
+      "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "docs/todos/2026-09-20-living-document-rollout.md",
+      "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "scripts/rollout_branch_baseline.py",
+      "templates/README.md",
+      "templates/rulesets/default-branch.json",
+      "tests/test_rollout_branch_baseline.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.exact-range-decision-spine.621244bb1810",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The exact-range evidence, governed-decision, documentation, and interoperability controls are bound to the cited subject bytes.",
+      "evidence_paths": [
+        "docs/governance/OWNER_ACTIVATION_INPUTS.md",
+        "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+        "docs/governance/REUSABLE_WORKFLOWS.md",
+        "docs/intentions/2026-09-20-evidence-first-planning.md",
+        "docs/roadmaps/2026-09-20-org-control-plane.md",
+        "docs/todos/2026-09-20-living-document-rollout.md",
+        "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+        "scripts/rollout_branch_baseline.py",
+        "templates/README.md",
+        "templates/rulesets/default-branch.json",
+        "tests/test_rollout_branch_baseline.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".quirk/evidence/default-branch-baseline-790d025b22bc.json",
+      "state": "present",
+      "git_blob": "942f573626276b6f56bae1c07dd6d06e66fe6622",
+      "sha256": "sha256:41f2a5224b0bcb3533701431f34a6ad98f70bd097fccebf67246c5f71124e094"
+    },
+    {
+      "path": ".quirk/evidence/default-branch-name-4864d9c968c0.json",
+      "state": "present",
+      "git_blob": "78b823057d0467c7301830f432435284dc2920d6",
+      "sha256": "sha256:e0f7d50f695eedc419f1bd4c18812b9536c8f7e5391d9c4cf419607199287c15"
+    },
+    {
+      "path": ".quirk/evidence/planning-records-ruleset-rollout-02a86f69253f.json",
+      "state": "present",
+      "git_blob": "e8c3e1324a7d67d7e444890af63de5a4f3045a27",
+      "sha256": "sha256:ab45c392a69b34aa1782bde091555dce8d70b543c55d8368061946e3598b2a10"
+    },
+    {
+      "path": "docs/governance/OWNER_ACTIVATION_INPUTS.md",
+      "state": "present",
+      "git_blob": "a96625699570e1284d65735d7a6ad382bb3426e0",
+      "sha256": "sha256:969048e999b658760f7f1f90a4fe839a55925003c889f602c212e35779493602"
+    },
+    {
+      "path": "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+      "state": "present",
+      "git_blob": "41d0e7ccbb8587d58f1c125c6f37915f9eafb011",
+      "sha256": "sha256:e82447e4cb4dc670b1e7c02e13f3c6d1a9c20299a6d4a23daff17ae5d67c4643"
+    },
+    {
+      "path": "docs/governance/REUSABLE_WORKFLOWS.md",
+      "state": "present",
+      "git_blob": "0c17b669450d389b007b7a3c9da91f8075b4a068",
+      "sha256": "sha256:ecf2eb15f9347e0ee6dfa4ed58485a4f3eb5167624e3bd01218c0f18568a0687"
+    },
+    {
+      "path": "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "state": "present",
+      "git_blob": "50fedc4797e1d7d2d669184c9c173add946badbe",
+      "sha256": "sha256:a0d0a69a01c34e3ce72d15a7062489e0e689f4548be027f3672ae01537c0831a"
+    },
+    {
+      "path": "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "state": "present",
+      "git_blob": "83ff47347f365bd7743b1c2daea35e9c64223991",
+      "sha256": "sha256:2495cc479891f01f734c5bad9bac7255221bf76540e241497e3076c4b122ac51"
+    },
+    {
+      "path": "docs/todos/2026-09-20-living-document-rollout.md",
+      "state": "present",
+      "git_blob": "d6eff687ba5e7f71ce055d298d0754c53fe46ecf",
+      "sha256": "sha256:cb0ff232eb168363b5f2db582c5fcb2cd6791a5337d40fde04240563ed45658a"
+    },
+    {
+      "path": "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "state": "present",
+      "git_blob": "8d5a1a3cfa2db1dcfad906396d5af62f40d08f2f",
+      "sha256": "sha256:e2b07cab68f245e655a770e30289a69ccff237cd1e3de3eb22439f9f83df3daf"
+    },
+    {
+      "path": "scripts/rollout_branch_baseline.py",
+      "state": "present",
+      "git_blob": "d89c3e92c05a15b72c9c19f37d7999c19e68cc61",
+      "sha256": "sha256:51cfd2c610646d4ab57daf011c0ec16d0cbaf4c3c237c4cae4420fc4006e4034"
+    },
+    {
+      "path": "templates/README.md",
+      "state": "present",
+      "git_blob": "f1c3b36048b32aa68d6b7fa919213f4f301589c6",
+      "sha256": "sha256:33a8487f5bb062f5353f576dfbc268ea1ada38360e4d388e728b519add9e74ec"
+    },
+    {
+      "path": "templates/rulesets/default-branch.json",
+      "state": "present",
+      "git_blob": "a74c27906b2d1193861a7af223d51adaebc54653",
+      "sha256": "sha256:5e010d182fede2b263c2527de85eed3da1715d2e22cb00b67f7e0d38aa64f72f"
+    },
+    {
+      "path": "tests/test_rollout_branch_baseline.py",
+      "state": "present",
+      "git_blob": "ff1bdcf4bd74075f91c9ace952c5658c7d0e228f",
+      "sha256": "sha256:4540665fe51a5605aa09cf98af4e1c736e1860985adc436e8c425ba6f3f7b832"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python -m unittest discover -s tests -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_governed_decisions.py --repository Quirk-Systems/.github --root . --decisions .quirk/decisions",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-06T10:44:32Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:526a668465ec0420654ed313b21aaf68317e6a642656ab9723ff6e5a053c31c6"
+}

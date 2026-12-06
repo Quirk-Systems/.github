@@ -39,6 +39,12 @@ Design tokens have no template; the seed source is `.quirk/design/tokens.json`
 and the contract is `.quirk/schemas/design-tokens.schema.json` (see
 `docs/design/DESIGN_SYSTEM.md`).
 
+## GitHub settings import
+
+[Default-branch ruleset](rulesets/default-branch.json) is a repository-level
+GitHub import file. It opens Disabled. The [rollout procedure](../docs/governance/REQUIRED_CHECKS_ROLLOUT.md)
+covers plan eligibility, existing protections and how to verify enforcement.
+
 ## Rules that apply to every template
 
 - Name the exact subject: repository, base SHA, head SHA, paths. Branch names

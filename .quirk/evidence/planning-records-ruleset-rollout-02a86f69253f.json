@@ -1,0 +1,100 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.planning-records-ruleset-rollout.02a86f69253f",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "e1cc77a03678efc6815be6557ac466931f5d61d9",
+    "commit": "02a86f69253f050c1b4ea2f292f887af15205bbb",
+    "changed_paths": [
+      "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "docs/todos/2026-09-20-living-document-rollout.md",
+      "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "scripts/rollout_branch_baseline.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.planning-records-ruleset-rollout.02a86f69253f",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "This exact subject adapts four dated planning reviews from 00923b9f67ee146e0400ae58f1f4aea9d9af3f0f in PR #73, records the verified merged dispositions of Scaffold #137 and #149, and corrects one import-spacing lint in the rollout helper. Strict validation found five records and none stale. All 239 unit tests and the full repository validation passed with Ruff, actionlint and offline zizmor available. These results do not establish enforcement on any hosted repository.",
+      "evidence_paths": [
+        "docs/intentions/2026-09-20-evidence-first-planning.md",
+        "docs/roadmaps/2026-09-20-org-control-plane.md",
+        "docs/todos/2026-09-20-living-document-rollout.md",
+        "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+        "scripts/rollout_branch_baseline.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "state": "present",
+      "git_blob": "50fedc4797e1d7d2d669184c9c173add946badbe",
+      "sha256": "sha256:a0d0a69a01c34e3ce72d15a7062489e0e689f4548be027f3672ae01537c0831a"
+    },
+    {
+      "path": "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "state": "present",
+      "git_blob": "83ff47347f365bd7743b1c2daea35e9c64223991",
+      "sha256": "sha256:2495cc479891f01f734c5bad9bac7255221bf76540e241497e3076c4b122ac51"
+    },
+    {
+      "path": "docs/todos/2026-09-20-living-document-rollout.md",
+      "state": "present",
+      "git_blob": "41fda5110b6caa3db84a4c7d766c9d21a7c10ea9",
+      "sha256": "sha256:3d32bd3694e2b69a3fb55142892994bbfe7961fa0f93dc10c2a9db1d0bde70cc"
+    },
+    {
+      "path": "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "state": "present",
+      "git_blob": "8d5a1a3cfa2db1dcfad906396d5af62f40d08f2f",
+      "sha256": "sha256:e2b07cab68f245e655a770e30289a69ccff237cd1e3de3eb22439f9f83df3daf"
+    },
+    {
+      "path": "scripts/rollout_branch_baseline.py",
+      "state": "present",
+      "git_blob": "06b7ac6fbcb20597792350c5cb4d810db23ca939",
+      "sha256": "sha256:3b92cafa12935e9a819b0d2e79b7d40f1cdfc5b7128e60c11b45c4628cf3c1a6"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "scripts/validate.sh",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_living_docs.py --strict",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m unittest tests.test_rollout_branch_baseline tests.test_living_docs -q",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "uv tool run --quiet ruff check .",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check e1cc77a03678efc6815be6557ac466931f5d61d9..HEAD",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-06T07:13:14Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:04917ec7540a013de4166f261b034c81556e27ed1c179fc4bfab4d538a4c4aec"
+}

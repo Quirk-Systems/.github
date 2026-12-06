@@ -4,13 +4,42 @@ Kind: todo
 Status: candidate  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `d320f775a1be9ca8f6becfc19c84165bed176d1d`
-Reviewed: 2026-10-30
-Review by: 2026-11-03
+Observed head: `e1cc77a03678efc6815be6557ac466931f5d61d9`
+Reviewed: 2026-12-06
+Review by: 2026-12-19
 Derived from: `docs/roadmaps/2026-09-20-org-control-plane.md`, `docs/REPOSITORY_STRATEGY.md`, `docs/governance/WORKSPACE_TOOLING.md`  
 Authority effect: **none**
 
-## Review — 2026-10-30
+## Review — 2026-12-06
+
+The December 5 queue came from the [four-record review in PR #73](https://github.com/Quirk-Systems/.github/commit/00923b9f67ee146e0400ae58f1f4aea9d9af3f0f).
+The December 6 readback found both Scaffold candidates merged. The shared
+Actions group in this repository remains open as [PR #72](https://github.com/Quirk-Systems/.github/pull/72).
+Its pin selection and compatibility review are independent of the Scaffold merges.
+
+## Historical review — 2026-12-05 (observed `cb1e39b73007ecc042dc3b6182c216ee87dffc8f`)
+
+This candidate reassesses the public items in the active queue. October's
+seven-repository survey and its private evidence boundary remain historical.
+The October portfolio review entered main in #60. The corresponding
+three-document renewal entered main in #61. The November 3 checkpoint
+then lapsed, which issue #66 records. The next portfolio review on December 19
+should compare the following exact heads with the branches then open.
+
+| Queue item | December 5 evidence | Disposition |
+| --- | --- | --- |
+| Shared Actions | #59 closed without merge. The open group is #72 at `bd27c9d8f6c9f014a031ce2b9a19e184706969ab`. | Inspect #72's 13 proposed updates and exact checks before any pin selection. [PR #72](https://github.com/Quirk-Systems/.github/pull/72) |
+| Scaffold CI and testing | #137 remains open at `bc65194d2b6fb8edc4d8c7e3f14b0e60fca94c58` and #149 at `92d683a652c9ec21b47d7343db5b1c69988e43a3`. The separate TruffleHog PR #152 closed without merge. | Compare the proposed CI and dependency state and verify the actual resulting pins. [PR #137](https://github.com/Quirk-Systems/project-scaffold/pull/137) · [PR #149](https://github.com/Quirk-Systems/project-scaffold/pull/149) |
+| Feed testing group | #48 closed without merge at `48b5560718605a313280a91569ba5991e236e229`. | Remove #48 from the open queue. A fresh compatibility claim requires the manifest, lockfile and tests of the next candidate. [PR #48](https://github.com/Quirk-Systems/quirk-feed/pull/48) |
+| Core and OS entrypoints | Core's complete main tree at `b3162b0cd6dcc6c07570f240ca33c711ed860f0b` still lacks `.quirk/manifest.json`. OS main at `80f53905f793751aa47ed4093d5dd035cab608ff` still lacks `scripts/validate.sh`. | Retain both open tasks. Each repository's documented checks remain the evidence source for its current behavior. |
+
+The executed PR #73 validation job verifies that a runner started for that
+revision. Organization-wide recovery and owner settings remain open questions
+in #62. Keep the October topology counts, consumer pins and install results
+attached to their recorded sources. This review adds no private observations.
+[Validation job](https://github.com/Quirk-Systems/.github/actions/runs/47564560591/job/145813265836) · [Runner issue](https://github.com/Quirk-Systems/.github/issues/62)
+
+## Historical review — 2026-10-30
 
 **VERIFIED — substantive reassessment; authority effect remains none.** This
 review supersedes the action queue below, not its historical observations.
@@ -136,8 +165,8 @@ from a document-freshness repair.
 
 - [ ] Add a declared `quirk-os` validation entrypoint derived from its existing workflows (owner: @bryansayler; proof: scanner `commands` lists it and that repository's applicable checks run successfully).
 - [ ] Add the existing doctrine declaration's manifest in `quirk-core` through its own review (owner: @bryansayler; proof: complete tree contains the manifest and its applicable validator passes).
-- [ ] Reconcile existing Scaffold #137/#149/#152, and review Feed #48 and shared Actions #59 independently (owner: @bryansayler; proof: current exact-head checks, compatibility assessment, and recorded disposition).
-- [ ] Reassess this portfolio by November 3; first review the four other living documents due October 31 (owner: @bryansayler; proof: substantive reviews, observed heads, remaining unknowns, and strict freshness validation).
+- [ ] Inspect the current shared Actions group #72. Owner @bryansayler. Close with the verified pins, compatibility results and disposition for that candidate.
+- [ ] On December 19, recheck the public candidate heads and outstanding owner decisions. Owner @bryansayler. Record which changes landed, closed or still require review, with exact sources.
 
 ## Blocked
 
@@ -148,6 +177,8 @@ from a document-freshness repair.
 - [ ] Verify receipt-preserving merge-method enforcement and restore hosted validation access (blocked on: owner settings/account access; who can unblock: @bryansayler). Preserve the existing merge-commit protocol and receipts; local success cannot close this item.
 
 ## Done
+
+- [x] Verified the merged dispositions of [Scaffold #137](https://github.com/Quirk-Systems/project-scaffold/pull/137) at `220168132d80271367ef205754fdb6b246ff6d56` and [Scaffold #149](https://github.com/Quirk-Systems/project-scaffold/pull/149) at `22496c81c8b96921b52296ca735da6f0f92d9f12`. Both records report a merge at 02:24:57 UTC on December 6.
 
 - [x] Recovered the original survey and checked accessible history for a successor; reviewed the seven public checkouts on October 30 (evidence: public inventory, exact heads, and scanner output; nonpublic review retained separately).
 - [x] Feed #28 and Generator #5 merged and their main callers retain the reviewed October 3 pin (evidence: merge SHAs and caller heads in the public evidence inventory).
@@ -160,7 +191,7 @@ Original observed head: `92e5b2d928f25d0fedae87aaad2ef764a806065d`.
 Original review: October 3; original deadline: October 17. The following survey,
 plans, checkboxes, and unknowns are historical evidence already present publicly.
 Only section headings are demoted; original observations and wording remain.
-Use the October 30 queue above for current action.
+Use the December 6 review and the Open and Blocked sections for current action.
 
 One plan per repository, written from what a 50-repository workspace showed on
 2026-10-03, not from repository names. Counts, states, drift, pins, and

@@ -90,4 +90,5 @@ only after the observed egress allowlist is recorded in a governed change.
 Repository files cannot activate rulesets. Follow
 [`REQUIRED_CHECKS_ROLLOUT.md`](./REQUIRED_CHECKS_ROLLOUT.md): observe the
 emitted check context on a representative pull request, record it, then move
-the ruleset from Evaluate to Active.
+the eligible repository's rule to Active after verification. Use Evaluate
+where available or rehearse with PRs before enabling a Disabled rule.
