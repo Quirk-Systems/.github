@@ -1,0 +1,58 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.default-branch-name.4864d9c968c0",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "5b70380959a2cec8c97e31a6bfe033d4698dadc2",
+    "commit": "4864d9c968c05b8878e0c149b6c78316bb6164a9",
+    "changed_paths": [
+      "docs/governance/REQUIRED_CHECKS_ROLLOUT.md"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.default-branch-name.4864d9c968c0",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The rollout guide distinguishes the absence of a concrete default ref from the active rules that would match its name and cites the GitHub API. The helper tests still pass. The existing four overdue planning documents account for the single failing test in the 239-test suite. No setting was changed.",
+      "evidence_paths": [
+        "docs/governance/REQUIRED_CHECKS_ROLLOUT.md"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+      "state": "present",
+      "git_blob": "38b0d897c34bda24a68c2c0b3b0fcf3c8d6219d9",
+      "sha256": "sha256:970827cf40aa9737ab1fa4950aca57e771721ce4cbe01c12bfbc15102273b175"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python -m unittest tests.test_rollout_branch_baseline -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_templates.py",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check 5b70380959a2cec8c97e31a6bfe033d4698dadc2..HEAD",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-06T07:08:14Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:decf860a1b063f74bb4435aad3afe68adf3a2fe46ff8b5875815dfdb495de277"
+}
