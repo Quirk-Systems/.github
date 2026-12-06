@@ -4,9 +4,9 @@ Kind: todo
 Status: active  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `7c52c0407ea2fa6d3fa99cf13d86492a74733259`
-Reviewed: 2026-10-31
-Review by: 2026-11-03
+Observed head: `cb1e39b73007ecc042dc3b6182c216ee87dffc8f`
+Reviewed: 2026-12-05
+Review by: 2026-12-19
 Derived from: `docs/goals/2026-09-20-living-documents-validated.md`  
 Authority effect: **none**
 
@@ -14,7 +14,25 @@ Tasks that reach the goal, each small enough for one receipt, plus the items
 only the owner can move. Proof is the command or observation that closes the
 task, recorded in the receipt that ships it.
 
-## Review — 2026-10-31
+## Review — 2026-12-05
+
+The pre-review strict validator discovered one intention, one roadmap, two
+todos and one completed goal. The four open records were 32 days overdue.
+The poster brief and all five files in `docs/superpowers/plans/` still lack
+a `Kind:` header. Their opt-in work remains open at each file's next
+substantive edit. The retrieved tree still places `reusable-validate.yml`
+in the legacy pin-test set and in the zizmor exclusions. Draft #51 at
+`7f18e49a90b1b6d772ed7d80fc6bb48258a2cc77` remains a dependency for
+that workflow repair. [Runner preflight PR](https://github.com/Quirk-Systems/.github/pull/51)
+
+Issue #66 requests a specific review of the four lapsed records. Check the
+two deliverables independently at the December 19 checkpoint. A contributor
+can prove the revised records pass strict validation with a receipt. Adoption
+of the twice-weekly agenda needs an accepted checklist change and a dated
+review using it. The current six agenda items contain no such instruction.
+[Freshness issue](https://github.com/Quirk-Systems/.github/issues/66)
+
+## Historical review — 2026-10-31
 
 **VERIFIED — active work remains.** Read against main
 `d320f775a1be9ca8f6becfc19c84165bed176d1d` and the observed head above,
@@ -79,6 +97,8 @@ near-lapse account below is retained verbatim.
 - [ ] Offer the validator to consumer repositories as `reusable-living-docs.yml` (blocked on: a second repository carrying living documents; who can unblock: @bryansayler)
 
 ## Done
+
+- [x] Identified the exact list of overdue records and the affected PR gate by running `python scripts/validate_living_docs.py --strict` on `cb1e39b73007ecc042dc3b6182c216ee87dffc8f` and comparing its four paths with the hosted [unit-test failure](https://github.com/Quirk-Systems/.github/actions/runs/47564560591/job/145813265836).
 
 - [x] Living-document schema, validator, tests, four templates, one instance of each kind, and the `quirk-living-doc` skill (evidence: the receipt covering this document's subject commit)
 - [x] Reusable PR title lint pinned to `v5.5.3` and removed from the legacy exemptions (evidence: receipt `qreceipt.pr-title-lint-repair.8d04d9cc4bcb`)

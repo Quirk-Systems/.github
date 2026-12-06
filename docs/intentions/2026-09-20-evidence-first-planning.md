@@ -4,15 +4,33 @@ Kind: intention
 Status: active  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `7c52c0407ea2fa6d3fa99cf13d86492a74733259`
-Reviewed: 2026-10-31
-Review by: 2026-11-03
+Observed head: `cb1e39b73007ecc042dc3b6182c216ee87dffc8f`
+Reviewed: 2026-12-05
+Review by: 2027-01-02
 Derived from: `.quirk/evidence/dependency-review-trigger-9925b20c1393.json`, `docs/governance/EVIDENCE_BINDING.md`, `docs/governance/TRUTHFUL_TOPOLOGY_CUT_SPEC.md`  
 Authority effect: **none**
 
 ## Strength
 
-**VERIFIED at the observed head:** main
+**December 5 observation.** The November 3 review deadline elapsed. At the observed
+head, strict validation found four stale records among five. The goal had
+already met its measure and remained done. In PR #73 the unit suite ran 233
+tests and the real-date freshness test was the sole failure. The job stopped
+before validating receipt coverage. That run establishes the practical cost
+of a missed review on a change to an unrelated governance document.
+[Validation job](https://github.com/Quirk-Systems/.github/actions/runs/47564560591/job/145813265836)
+
+The October work is now part of main through PRs #60 and #61. The portfolio
+agenda in `docs/governance/AUTONOMOUS_OPERATIONS.md` still has six items.
+None assigns responsibility for a document due before the next meeting.
+The remaining goal is an owner disposition recorded in the agenda and a
+dated example of its use. Re-read this intention by January 2, or sooner if
+the agenda or freshness gate changes.
+[October integration](https://github.com/Quirk-Systems/.github/commit/45abd75aeea6681f0b3b04fa63e865037620e474)
+
+### October 31 strength at `7c52c0407ea2fa6d3fa99cf13d86492a74733259`
+
+**VERIFIED at that head:** main
 `d320f775a1be9ca8f6becfc19c84165bed176d1d` retains exact-range receipt
 validation and the living-document contract. The observed PR #60 head adds a
 substantive portfolio re-read at `bc4d582573306d076c3611f8463dce42d8be90ab`
@@ -110,6 +128,13 @@ checks. Planning inherits the receipt discipline instead of escaping it.
   can be added to them so they stop drifting silently.
 
 ## Review
+
+The December 5 review keeps the intention active. Record the next cadence
+decision in the roadmap. Reuse the existing goal and its measure. The review
+dates on the three operational records give them an earlier checkpoint
+on December 19.
+
+### October 31 review (historical)
 
 **Reviewed October 31; still active.** One goal remains done, and cadence,
 enforcement disposition, and consumer rollout remain incomplete. The shorter
