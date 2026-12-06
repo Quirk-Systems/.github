@@ -4,6 +4,7 @@ Inputs are assertions, not authenticated provider observations. The caller must
 resolve evidence and check trust, coverage, policy and freshness independently.
 """
 import re
+from pathlib import PureWindowsPath
 
 SHA = re.compile(r"[0-9a-f]{40}")
 KINDS = {"fixture", "local", "hosted", "live"}
@@ -17,6 +18,7 @@ def _paths(value):
         and bool(value)
         and all(
             isinstance(p, str) and bool(p) and not p.startswith("/")
+            and chr(0) not in p and not PureWindowsPath(p).drive
             and chr(92) not in p and all(s not in {"", ".", ".."} for s in p.split("/"))
             for p in value
         )
