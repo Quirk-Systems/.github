@@ -25,6 +25,11 @@ run. Re-read them if the workflows change.
 
 ## Required status check contexts
 
+These rows describe the 2026-09-21 observations. Before activating a check,
+verify its current source app, PR coverage, and passing and failing runs
+using the [current rollout procedure](./REQUIRED_CHECKS_ROLLOUT.md).
+
+
 A GitHub ruleset matches the **check-run name**, which is the job's `name:`, not
 the workflow's. `REQUIRED_CHECKS_ROLLOUT.md` predicted `Governance Contracts /
 validate`; the observed context is the bare `validate`. A required context that
