@@ -38,7 +38,7 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(self.check())
 
     def test_vulnerable_candidate(self):
-        self.receipt['findings']['x'] = {'repo': self.repo, 'scope': self.scope, 'id': 'GHSA-TEST'}
+        self.receipt['findings']['x'] = {'repo': self.repo, 'scope': self.scope, 'id': 'GHSA-TEST', 'version': '16.4.6'}
         self.assertIn('unresolved advisory: GHSA-TEST', self.check())
 
     def test_stale(self):
@@ -52,6 +52,39 @@ class ReceiptTests(unittest.TestCase):
     def test_unbound_resolution(self):
         self.receipt['inventory'][0]['resolved'][0]['url'] = 'https://github.com/other/main/bun.lock'
         self.assertTrue(self.check())
+
+    def test_missing_or_invalid_findings(self):
+        for value in (None, [], 'clean'):
+            with self.subTest(value=value):
+                self.receipt['findings'] = value
+                self.assertIn('missing or invalid findings object', self.check())
+        del self.receipt['findings']
+        self.assertIn('missing or invalid findings object', self.check())
+
+    def test_malformed_finding_identity(self):
+        valid = {'repo': self.repo, 'scope': self.scope, 'id': 'GHSA-TEST', 'version': '16.4.6'}
+        for field in valid:
+            with self.subTest(field=field):
+                self.receipt['findings'] = {'x': {k: v for k, v in valid.items() if k != field}}
+                self.assertIn('invalid advisory finding identity', self.check())
+        self.receipt['findings'] = {'x': None}
+        self.assertIn('invalid advisory finding identity', self.check())
+
+    def test_resolution_url_matches_exact_path(self):
+        item = self.receipt['inventory'][0]['resolved'][0]
+        prefix = f'https://github.com/{self.repo}/blob/{self.head}/'
+        for suffix in ('', 'unrelated.txt', 'bun.lock?raw=1', 'bun.lock#L1'):
+            with self.subTest(suffix=suffix):
+                item['url'] = prefix + suffix
+                self.assertIn('invalid commit-bound resolution evidence', self.check())
+        item['path'] = 'packages/my app/#lock.json'
+        item['url'] = prefix + 'packages/my%20app/%23lock.json'
+        self.assertEqual(self.check(), [])
+        for path in ('', '/bun.lock', '../bun.lock', 'x/../bun.lock', 'x//bun.lock', 'x\\bun.lock'):
+            with self.subTest(path=path):
+                item['path'] = path
+                item['url'] = prefix + path
+                self.assertIn('invalid commit-bound resolution evidence', self.check())
 
     def test_no_next_is_not_pass(self):
         self.receipt['inventory'][0]['resolved'] = []
