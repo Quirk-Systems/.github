@@ -1,0 +1,63 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.readme-design-tokens.7f135c443f68",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "45abd75aeea6681f0b3b04fa63e865037620e474",
+    "commit": "7f135c443f6872f2ed13595c0f97e7609fc0b79e",
+    "changed_paths": [
+      "README.md"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.readme-design-tokens.7f135c443f68",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The root README links to the public candidate token source and documents generation of CSS with a source commit header. The documented example produced the source header and emitter output. At this subject the full suite ran 233 tests and failed one freshness check on four planning documents, also stale at the base. Product adoption and hosted checks remain unverified.",
+      "evidence_paths": [
+        "README.md"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "state": "present",
+      "git_blob": "1c6b5c05f5b864e5fa32254b6304a70306bf50a1",
+      "sha256": "sha256:f318e0d0bc79f318624257dc7cb8755eace38ca3c306dbdbdcc76a159f550834"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sed -n '/^mkdir -p build$/,/^} > build\\/quirk-tokens.css$/p' README.md | sh -eu",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m unittest tests.test_design_tokens -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_manifest.py .quirk/manifest.json",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check origin/main..HEAD",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-06T06:50:33Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:c02382c76e7387813c721e821b68e3d1f6c2c6707e41321d344e86e088ff5f25"
+}
