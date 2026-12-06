@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-
 OWNER = "Quirk-Systems"
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates/rulesets/default-branch.json"
 
