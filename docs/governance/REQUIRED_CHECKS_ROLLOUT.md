@@ -30,8 +30,11 @@ change.
 
 Work against the repository's actual default branch. The **repository-level**
 [default-branch template](../../templates/rulesets/default-branch.json) uses
-`~DEFAULT_BRANCH`, including after a rename. An empty repository needs its
-first commit and default branch before an effective branch readback is possible.
+`~DEFAULT_BRANCH`, including after a rename. An empty repository can advertise a default
+branch name before its first commit creates that ref. Record that name and
+the absence of the ref separately. On an eligible repository, the
+[rules-for-a-branch API](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch)
+can return active rules that would match the name even before the branch exists.
 
 | Repository and plan | Owner action |
 | --- | --- |
