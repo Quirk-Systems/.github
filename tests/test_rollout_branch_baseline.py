@@ -103,3 +103,62 @@ class RolloutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rollout("demo", True, api)
         self.assertFalse(api.writes)
+
+    def test_existing_definition_refuses_changed_default(self):
+        api = GitHub()
+        rollout("demo", True, api)
+
+        def drift(path, **kwargs):
+            response = copy.deepcopy(api(path, **kwargs))
+            if path.endswith("/rulesets/42"):
+                api.repo["default_branch"] = "release"
+            return response
+
+        result = rollout("demo", True, drift)
+        self.assertEqual(result["status"], "review-changed-target")
+        self.assertFalse(result["wrote_settings"])
+        self.assertEqual(len(api.writes), 1)
+
+    def test_prewrite_drift_stops_before_post(self):
+        for change in ("default", "classic", "effective", "definition", "head"):
+            with self.subTest(change=change):
+                api = GitHub()
+                changed = False
+
+                def drift(path, **kwargs):
+                    nonlocal changed
+                    response = copy.deepcopy(api(path, **kwargs))
+                    if not changed and "/rules/branches/" in path:
+                        changed = True
+                        if change == "default":
+                            api.repo["default_branch"] = "release"
+                        elif change == "classic":
+                            api.branch["protected"] = True
+                        elif change == "effective":
+                            api.effective = [{"type": "required_status_checks", "ruleset_id": 34}]
+                        elif change == "definition":
+                            api.definitions = [dict(json.loads(TEMPLATE.read_text()), id=42,
+                                                    source=api.repo["full_name"], source_type="Repository")]
+                        else:
+                            api.branch["commit"]["sha"] = "b" * 40
+                    return response
+
+                result = rollout("demo", True, drift)
+                self.assertEqual(result["status"], "review-changed-target")
+                self.assertFalse(result["wrote_settings"])
+                self.assertFalse(api.writes)
+
+    def test_postwrite_drift_preserves_created_id_without_retry(self):
+        api = GitHub()
+
+        def drift(path, **kwargs):
+            response = copy.deepcopy(api(path, **kwargs))
+            if path.endswith("/rulesets/42"):
+                api.repo["default_branch"] = "release"
+            return response
+
+        result = rollout("demo", True, drift)
+        self.assertEqual(result["status"], "created-readback-incomplete")
+        self.assertEqual(result["ruleset_id"], 42)
+        self.assertTrue(result["wrote_settings"])
+        self.assertEqual(len(api.writes), 1)

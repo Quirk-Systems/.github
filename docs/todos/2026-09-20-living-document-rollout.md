@@ -35,8 +35,8 @@ review using it. The current six agenda items contain no such instruction.
 ## Historical review — 2026-10-31
 
 **VERIFIED — active work remains.** Read against main
-`d320f775a1be9ca8f6becfc19c84165bed176d1d` and the observed head above,
-which adds only [PR #60](https://github.com/Quirk-Systems/.github/pull/60)'s
+`d320f775a1be9ca8f6becfc19c84165bed176d1d` and the historical observed head
+`7c52c0407ea2fa6d3fa99cf13d86492a74733259`, which adds only [PR #60](https://github.com/Quirk-Systems/.github/pull/60)'s
 portfolio review and evidence. That review is prepared, not merged. This
 correction depends on its exact head and preserves its three files byte for
 byte; the completed goal also stays unchanged. November 3 aligns with the
@@ -68,8 +68,8 @@ nothing about inaccessible work.
 The five plans are `2026-08-21-truthful-topology-cut.md`,
 `2026-08-28-exact-range-decision-spine.md`,
 `2026-08-28-portfolio-truth-repair.md`, `2026-08-28-pr-closure-harness.md`, and
-`2026-09-20-org-control-plane.md`. Source files and tests above were read at the
-observed head. Related draft heads were read as candidates: #45
+`2026-09-20-org-control-plane.md`. Source files and tests above were read at the historical observed head
+`7c52c0407ea2fa6d3fa99cf13d86492a74733259`. Related draft heads were read as candidates: #45
 `5de16a5979aa5cbb298f3e16b52984d38caaffba`, #51
 `7f18e49a90b1b6d772ed7d80fc6bb48258a2cc77`, and #55
 `35c3a05341de125f6466b663775105cb7307527b`. #55 adds working defaults, not

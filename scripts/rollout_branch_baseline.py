@@ -52,6 +52,12 @@ def rollout(name, apply=False, api=github):
     effective_path = f"{base}/rules/branches/{branch}?per_page=100"
     effective = api(effective_path, pages=True)
 
+    def same_target():
+        current = api(base)
+        return (current["full_name"].casefold() == full_name.casefold()
+                and current["visibility"] == "public" and not current["archived"]
+                and not current["fork"] and current["default_branch"] == result["branch"])
+
     def for_id(ruleset_id, rules):
         return [r for r in rules if r.get("ruleset_id") == ruleset_id]
 
@@ -73,6 +79,8 @@ def rollout(name, apply=False, api=github):
         if len(same_name) == 1 and same_name[0].get("source_type") == "Repository":
             ruleset_id = same_name[0]["id"]
             if same_name[0].get("source", "").casefold() == full_name.casefold() and verify(ruleset_id, effective):
+                if not same_target():
+                    return dict(result, status="review-changed-target", ruleset_id=ruleset_id)
                 return dict(result, status="verified-active", ruleset_id=ruleset_id)
         return dict(result, status="review-existing-definition", ids=[e["id"] for e in same_name])
     if ref["protected"] or effective:
@@ -80,14 +88,24 @@ def rollout(name, apply=False, api=github):
     if not apply:
         return dict(result, status="eligible", proposed_rules=template["rules"])
 
+    # Recheck the inspected target and protection immediately before creating.
+    # GitHub offers no atomic conditional create; post-write readback remains required.
+    if not same_target():
+        return dict(result, status="review-changed-target")
+    fresh_ref = api(f"{base}/branches/{branch}")
+    if (fresh_ref["name"] != result["branch"] or fresh_ref["commit"]["sha"] != result["head"]
+            or fresh_ref["protected"] or api(effective_path, pages=True)
+            or api(list_path, pages=True) != listed or not same_target()):
+        return dict(result, status="review-changed-target")
+
     # Add one ruleset. A failed or interrupted readback must never retry the POST automatically.
     created = api(f"{base}/rulesets", body={**template, "enforcement": "active"})
     ruleset_id = created["id"]
     result.update(wrote_settings=True, ruleset_id=ruleset_id, status="created-readback-incomplete")
     try:
         matching_ids = [entry["id"] for entry in api(list_path, pages=True) if entry["name"] == template["name"]]
-        same_branch = api(base)["default_branch"] == ref["name"]
-        if matching_ids == [ruleset_id] and same_branch and verify(ruleset_id, api(effective_path, pages=True)):
+        if (matching_ids == [ruleset_id] and same_target()
+                and verify(ruleset_id, api(effective_path, pages=True)) and same_target()):
             result["status"] = "verified-active"
     except (RuntimeError, OSError, ValueError, KeyError) as error:
         result["readback_error"] = str(error)

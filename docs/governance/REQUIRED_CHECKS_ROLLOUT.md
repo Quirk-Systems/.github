@@ -40,7 +40,7 @@ can return active rules that would match the name even before the branch exists.
 | --- | --- |
 | Public repository on GitHub Free for organizations | Stage a repository-level branch ruleset. Verify the enforcement modes offered for this repository. |
 | Private organization repository showing the Team upgrade warning | Keep a reviewed configuration in Git. PRs, reviews and CI can still run voluntarily. Record the plan limitation and the current branch protection separately. |
-| Repository with branch ruleset entitlement | Start a new rule Disabled, or use Evaluate if offered. Evaluate records would-be violations. Disabled produces no evaluation. Active enables enforcement. |
+| Repository with branch ruleset entitlement | For manual import, start Disabled or use Evaluate if offered. Evaluate records would-be violations; Disabled produces no evaluation. Direct Active creation through the owner-reviewed CLI preview and explicit `--apply` is the exception described below. |
 | Inherited rules or classic protection already apply | Compare the effective protections before adding any rule. Keep stronger approval, check, deployment, and bypass restrictions. Apply only the missing protections. |
 
 GitHub publishes plan eligibility and the import procedure in its
@@ -90,13 +90,20 @@ and a credential that can read back the rule and its bypass list.
 python3 scripts/rollout_branch_baseline.py quirk-os
 ```
 
-After reviewing an eligible result, run
-`python3 scripts/rollout_branch_baseline.py quirk-os --apply` to create an
-**Active** rule. The JSON import file itself opens Disabled. The helper only
-creates new rulesets and reports existing, ambiguous, ineligible or
-unverified cases for inspection. Save its JSON result with the rollout
-record. If a write or its readback is interrupted, inspect GitHub for the
-created ID before considering a retry.
+The preferred manual route stages a Disabled or Evaluate rule. An owner who
+has reviewed an eligible preview and accepts direct activation may explicitly
+choose `python3 scripts/rollout_branch_baseline.py quirk-os --apply` to create
+an **Active** rule instead. The helper rechecks the default branch, observed
+head, classic protection and effective rules before creation, and rechecks the
+target after verification. If a prerequisite changes, stop and review again.
+
+GitHub does not offer atomic conditional creation here: a target can still
+change between the last check and the POST. Save the JSON result with the
+rollout record. If creation or readback is interrupted, or the helper reports
+`created-readback-incomplete`, inspect the created ID and the actual target.
+The owner must disable that new standalone rule if it was applied to the wrong
+branch or conflicts with prior protection, verify the effective rules, and
+record the correction. Never automatically retry or remove pre-existing rules.
 
 ## Require a check that actually runs
 
