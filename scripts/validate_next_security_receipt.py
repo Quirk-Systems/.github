@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 
 def violations(receipt, repository, scope, head, now, max_age_hours=24):
@@ -39,14 +40,29 @@ def violations(receipt, repository, scope, head, now, max_age_hours=24):
         if not scan.get('resolved'):
             errors.append('no exact Next.js resolution; not a Next.js acceptance receipt')
         for item in scan.get('resolved', []):
-            expected = f'https://github.com/{repository}/blob/{head}/'
+            path = item.get('path')
+            valid_path = (isinstance(path, str) and '\\' not in path and
+                          all(part not in ('', '.', '..') for part in path.split('/')) and
+                          not any(ord(char) < 32 or ord(char) == 127 for char in path))
+            expected = (f'https://github.com/{repository}/blob/{head}/{quote(path, safe="/")}'
+                        if valid_path else None)
             if (not re.fullmatch(r'\d+\.\d+\.\d+', item.get('version', '')) or
                 not re.fullmatch(r'[0-9a-f]{40}', item.get('blob', '')) or
-                not item.get('url', '').startswith(expected) or not item.get('path')):
+                expected is None or item.get('url') != expected):
                 errors.append('invalid commit-bound resolution evidence')
-    for finding in receipt.get('findings', {}).values():
-        if (finding.get('repo'), finding.get('scope')) == (repository, scope):
-            errors.append('unresolved advisory: ' + str(finding.get('id')))
+    findings = receipt.get('findings')
+    if not isinstance(findings, dict):
+        errors.append('missing or invalid findings object')
+    else:
+        for finding in findings.values():
+            if not isinstance(finding, dict) or not all(
+                isinstance(finding.get(field), str) and finding[field].strip()
+                for field in ('id', 'repo', 'scope', 'version')
+            ):
+                errors.append('invalid advisory finding identity')
+                continue
+            if (finding['repo'], finding['scope']) == (repository, scope):
+                errors.append('unresolved advisory: ' + finding['id'])
     return sorted(set(errors))
 
 
