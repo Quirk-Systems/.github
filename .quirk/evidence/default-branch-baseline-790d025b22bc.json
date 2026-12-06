@@ -1,0 +1,111 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.default-branch-baseline.790d025b22bc",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "45abd75aeea6681f0b3b04fa63e865037620e474",
+    "commit": "790d025b22bc165c74e4728cca7120154624d9bd",
+    "changed_paths": [
+      "docs/governance/OWNER_ACTIVATION_INPUTS.md",
+      "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+      "docs/governance/REUSABLE_WORKFLOWS.md",
+      "scripts/rollout_branch_baseline.py",
+      "templates/README.md",
+      "templates/rulesets/default-branch.json",
+      "tests/test_rollout_branch_baseline.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.default-branch-baseline.790d025b22bc",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The disabled repository ruleset template, tier-aware guidance, and create-only owner CLI are present at this subject. Six simulated rollout tests passed, including incomplete and ambiguous readback. The full suite ran 239 tests with one existing failure on four overdue living documents, reproduced on the base. The receipt establishes no live setting, enforcement, entitlement, or authorization.",
+      "evidence_paths": [
+        "docs/governance/OWNER_ACTIVATION_INPUTS.md",
+        "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+        "docs/governance/REUSABLE_WORKFLOWS.md",
+        "scripts/rollout_branch_baseline.py",
+        "templates/README.md",
+        "templates/rulesets/default-branch.json",
+        "tests/test_rollout_branch_baseline.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/governance/OWNER_ACTIVATION_INPUTS.md",
+      "state": "present",
+      "git_blob": "a96625699570e1284d65735d7a6ad382bb3426e0",
+      "sha256": "sha256:969048e999b658760f7f1f90a4fe839a55925003c889f602c212e35779493602"
+    },
+    {
+      "path": "docs/governance/REQUIRED_CHECKS_ROLLOUT.md",
+      "state": "present",
+      "git_blob": "286d05f0f58bec6e9b923a7bc93fb038d91536ba",
+      "sha256": "sha256:a69bd6d23cf2be7ebc895eeac14532ec5f89cd0d81ba54bc257edb908dff59f2"
+    },
+    {
+      "path": "docs/governance/REUSABLE_WORKFLOWS.md",
+      "state": "present",
+      "git_blob": "0c17b669450d389b007b7a3c9da91f8075b4a068",
+      "sha256": "sha256:ecf2eb15f9347e0ee6dfa4ed58485a4f3eb5167624e3bd01218c0f18568a0687"
+    },
+    {
+      "path": "scripts/rollout_branch_baseline.py",
+      "state": "present",
+      "git_blob": "4b8455aee7d532a44684d9833c8c759df370845f",
+      "sha256": "sha256:ef6eab37ed0aa2523c1cd6c99c90ad16d95c87f807a0030a48faa6876ea18073"
+    },
+    {
+      "path": "templates/README.md",
+      "state": "present",
+      "git_blob": "f1c3b36048b32aa68d6b7fa919213f4f301589c6",
+      "sha256": "sha256:33a8487f5bb062f5353f576dfbc268ea1ada38360e4d388e728b519add9e74ec"
+    },
+    {
+      "path": "templates/rulesets/default-branch.json",
+      "state": "present",
+      "git_blob": "a74c27906b2d1193861a7af223d51adaebc54653",
+      "sha256": "sha256:5e010d182fede2b263c2527de85eed3da1715d2e22cb00b67f7e0d38aa64f72f"
+    },
+    {
+      "path": "tests/test_rollout_branch_baseline.py",
+      "state": "present",
+      "git_blob": "471f2b611deacd2a02b9c518aec00bec4dcd346f",
+      "sha256": "sha256:884d03d150c50b4af6852de96a747dcafbd0d27139e538ab54295d656fec2406"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python -m unittest tests.test_rollout_branch_baseline -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_templates.py",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_manifest.py .quirk/manifest.json",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check origin/main..HEAD",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-06T07:06:15Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:dcccb40e539bf8dca1ecba190f9c75a99709d189c8abaa32c4dda41112291798"
+}
