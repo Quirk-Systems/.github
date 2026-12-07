@@ -4,9 +4,9 @@ Kind: roadmap
 Status: active  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `7c52c0407ea2fa6d3fa99cf13d86492a74733259`
-Reviewed: 2026-10-31
-Review by: 2026-11-03
+Observed head: `cb1e39b73007ecc042dc3b6182c216ee87dffc8f`
+Reviewed: 2026-12-05
+Review by: 2026-12-19
 Derived from: `docs/intentions/2026-09-20-evidence-first-planning.md`, `docs/superpowers/plans/2026-09-20-org-control-plane.md`, `docs/governance/TRUTHFUL_TOPOLOGY_CUT_SPEC.md`  
 Authority effect: **none**
 
@@ -14,7 +14,26 @@ The running order for `Quirk-Systems/.github` and `.github-private` as the
 organization's agent-ready control plane. Items move between sections; they
 are never deleted. Each Done item names the evidence that closed it.
 
-## Review — 2026-10-31
+## Review — 2026-12-05
+
+The last portfolio and governance reviews landed in main through #60 and #61.
+Issue #66 records the subsequent lapse. On December 5 the Governance Contracts
+runner executed the test suite on PR #73. Its single freshness failure skipped
+the later range gate. The unit suite still uses today's date, and the workflow
+still runs for pull requests. Use a receipt-only successor and the exact range
+check to establish coverage once the substantive records have been tested.
+[Freshness issue](https://github.com/Quirk-Systems/.github/issues/66) · [Validation job](https://github.com/Quirk-Systems/.github/actions/runs/47564560591/job/145813265836)
+
+The immediate work has two owners of different decisions. A contributor can
+re-read the four records, document what changed and bind the resulting files.
+The repository owner decides whether an unrelated PR should fail after the
+next lapse and how to add due-document review to the portfolio agenda. Review
+the operational queue on December 19 or when either decision is recorded.
+Runner startup remains a separate investigation in issue #62. An executed
+job on #73 establishes that run's startup only.
+[Runner investigation](https://github.com/Quirk-Systems/.github/issues/62)
+
+## Historical review — 2026-10-31
 
 **VERIFIED — active, with owner decisions outstanding.** Main was
 `d320f775a1be9ca8f6becfc19c84165bed176d1d`; the observed head is
@@ -100,6 +119,8 @@ below retain their original evidence; references in them to "this head" or
 - [ ] Verify whether a first consumer of quirk-core's `contracts/v0.2` tranche now exists; if none is established, build or name one through its own review (owner: @bryansayler; proof: exact consumer head and contract-use evidence). Preserve the recorded September gap without asserting a fresh exhaustive search
 
 ## Done
+
+- [x] The October portfolio and governance reviews entered main. The respective merge commits are `76d828239136dd13189c024843ad85ab269fcf49` and `45abd75aeea6681f0b3b04fa63e865037620e474`. The missed November checkpoint is tracked in [issue #66](https://github.com/Quirk-Systems/.github/issues/66).
 
 - [x] Agent operating layer, security spine, repository contract, creation contracts, autonomous-operations loop, docs and hygiene (evidence: PR #23, fifteen receipts in `.quirk/evidence/`)
 - [x] Private governance buildout in `.github-private` (evidence: `.github-private` PR #2, receipt `qreceipt.private-governance-buildout.b6bf5aab6639`)
