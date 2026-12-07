@@ -1,0 +1,92 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.planning-review-66.c7c7061af905",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "45abd75aeea6681f0b3b04fa63e865037620e474",
+    "commit": "c7c7061af90554d4801f422247396f79b7400e1a",
+    "changed_paths": [
+      "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "docs/todos/2026-09-20-living-document-rollout.md",
+      "docs/todos/2026-10-03-workspace-portfolio-plans.md"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.planning-review-66.c7c7061af905",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The four issue #66 documents match Bryan Sayler's recovered review as carried by PR #80 at 00ff793b44efeb85a78139b7aa991dabab765347. On this isolated subject the local validation entry point passed 233 tests and all its stages, including Ruff 0.17.6, actionlint 1.7.12 and offline zizmor 1.33.1 (20 configured ignores). Strict validation reported five documents and zero stale. Simulated December 20 made the roadmap and both todos stale, and January 3 also made the intention stale. The completed goal, workflows and validators match the base. The owner retains the merge, cadence and enforcement decisions.",
+      "evidence_paths": [
+        "docs/intentions/2026-09-20-evidence-first-planning.md",
+        "docs/roadmaps/2026-09-20-org-control-plane.md",
+        "docs/todos/2026-09-20-living-document-rollout.md",
+        "docs/todos/2026-10-03-workspace-portfolio-plans.md"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "state": "present",
+      "git_blob": "50fedc4797e1d7d2d669184c9c173add946badbe",
+      "sha256": "sha256:a0d0a69a01c34e3ce72d15a7062489e0e689f4548be027f3672ae01537c0831a"
+    },
+    {
+      "path": "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "state": "present",
+      "git_blob": "83ff47347f365bd7743b1c2daea35e9c64223991",
+      "sha256": "sha256:2495cc479891f01f734c5bad9bac7255221bf76540e241497e3076c4b122ac51"
+    },
+    {
+      "path": "docs/todos/2026-09-20-living-document-rollout.md",
+      "state": "present",
+      "git_blob": "d6eff687ba5e7f71ce055d298d0754c53fe46ecf",
+      "sha256": "sha256:cb0ff232eb168363b5f2db582c5fcb2cd6791a5337d40fde04240563ed45658a"
+    },
+    {
+      "path": "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "state": "present",
+      "git_blob": "8d5a1a3cfa2db1dcfad906396d5af62f40d08f2f",
+      "sha256": "sha256:e2b07cab68f245e655a770e30289a69ccff237cd1e3de3eb22439f9f83df3daf"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "scripts/validate.sh",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_living_docs.py --strict",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_living_docs.py --strict --today 2026-12-19",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --exit-code 00ff793b44efeb85a78139b7aa991dabab765347 HEAD -- docs/intentions docs/roadmaps docs/todos",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check 45abd75aeea6681f0b3b04fa63e865037620e474 HEAD",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-07T02:04:04Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:c4702f8d4f42d732519631a97463465b0cb68103f13bd9aaaf0b1774fc477a96"
+}
