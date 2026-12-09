@@ -47,23 +47,33 @@ jobs:
           test "$(git hash-object package.json)" = 507417238e9dc354ac0f49e82724d39a78068811
           test "$(git hash-object bun.lock)" = 36afed105a8d03446848fe2f6580b1ec76d7497d
           cp package.json /tmp/quirk-original-package.json
-          bun update cross-spawn vite vitest @vitest/coverage-v8 postcss-selector-parser undici --ignore-scripts
+          # Explicit targets are inside the observed parent ranges. Vite 7.3.7
+          # also satisfies plugin-react 4.7.0's peer range, unlike baseline Vite 8.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("package.json")
+          before=json.loads(p.read_text())
+          assert before["dependencies"]["next"]=="15.5.29"
+          assert before["overrides"]["sharp"]=="0.35.5"
+          pins={"cross-spawn":"7.1.0","postcss-selector-parser":"6.1.5","undici":"7.30.1","vite":"7.3.7"}
+          assert not (set(pins)&set(before["overrides"]))
+          before["overrides"].update(pins)
+          for n in ("vitest","@vitest/coverage-v8"):
+              assert before["devDependencies"][n]=="^4.1.11"
+              before["devDependencies"][n]="4.1.12"
+          p.write_text(json.dumps(before,indent=2)+"\n")
+          PY
+          cp package.json /tmp/quirk-expected-package.json
+          bun install --lockfile-only --ignore-scripts
           bun -e '
-            const before=JSON.parse(await Bun.file("/tmp/quirk-original-package.json").text());
-            const after=JSON.parse(await Bun.file("package.json").text());
-            const allow=new Set(["vitest","@vitest/coverage-v8"]);
-            for (const key of new Set([...Object.keys(before),...Object.keys(after)])) {
-              if (key!=="devDependencies" && JSON.stringify(before[key])!==JSON.stringify(after[key])) throw Error("unapproved manifest drift: "+key);
-            }
-            for (const key of new Set([...Object.keys(before.devDependencies),...Object.keys(after.devDependencies)])) {
-              if (!allow.has(key) && before.devDependencies[key]!==after.devDependencies[key]) throw Error("unapproved dev dependency change: "+key);
-            }
+            const actual=JSON.parse(await Bun.file("package.json").text());
+            const expected=JSON.parse(await Bun.file("/tmp/quirk-expected-package.json").text());
+            if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("manifest drift");
             const rows=Object.values(Bun.JSONC.parse(await Bun.file("bun.lock").text()).packages).filter(v=>Array.isArray(v)&&typeof v[0]==="string").map(v=>v[0]);
             const versions=n=>rows.filter(v=>v.startsWith(n+"@")).map(v=>v.slice(n.length+1));
             const exact=(n,x)=>{const a=versions(n); if(!a.length||a.some(v=>v!==x))throw Error(n+" unexpected: "+a);};
-            exact("next","15.5.29"); exact("sharp","0.35.5");
-            const vitest=versions("vitest"),coverage=versions("@vitest/coverage-v8");
-            if(!vitest.length||!coverage.length||new Set([...vitest,...coverage]).size!==1||!vitest.every(v=>/^4\./.test(v)))throw Error("Vitest family drift");
+            for(const [n,v] of Object.entries({"next":"15.5.29","sharp":"0.35.5","cross-spawn":"7.1.0","postcss-selector-parser":"6.1.5","undici":"7.30.1","vite":"7.3.7","vitest":"4.1.12","@vitest/coverage-v8":"4.1.12","@vitest/mocker":"4.1.12"}))exact(n,v);
             for(const n of ["cross-spawn","vite","vitest","@vitest/mocker","postcss-selector-parser","undici","minimatch","zod","ai","@ai-sdk/provider-utils"])console.log(n,versions(n));
           '
           bun install --frozen-lockfile --ignore-scripts
