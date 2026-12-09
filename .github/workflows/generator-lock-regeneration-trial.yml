@@ -65,7 +65,8 @@ jobs:
               assert found,name
               return max(found,key=version)
           def metadata(name,v):
-              return npm(f"{name}@{v}","version","dependencies","peerDependencies","engines")
+              raw=npm(f"{name}@{v}","version","dependencies","peerDependencies","engines")
+              return {"version":raw} if isinstance(raw,str) else raw
           ai=latest_major("ai",5)
           fal=latest_major("@ai-sdk/fal",1)
           assert version(ai)>=(5,0,52)
