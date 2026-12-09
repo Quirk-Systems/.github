@@ -1,4 +1,4 @@
-name: Generator coordinated dependency and SDK repair trial
+name: Generator exact repaired candidate browser verification
 
 # Evidence branch only. No deployment, secrets, writes or private checkout.
 on:
@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Quirk-Systems/quirk-generator
-          ref: dc4520559b7fed8177d0241f99a5a05cda842c88
+          ref: 89458ffbe7c6eecbb1b6fac2b6fedc5353545ecc
           path: target
           persist-credentials: false
           fetch-depth: 1
@@ -37,152 +37,22 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Resolve only compatible dependency updates and retain evidence
+      - name: Independently verify exact recovered repair commit
         working-directory: target
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = dc4520559b7fed8177d0241f99a5a05cda842c88
-          test "$(bun --version)" = 1.3.11
-          test "$(git hash-object package.json)" = 507417238e9dc354ac0f49e82724d39a78068811
-          test "$(git hash-object bun.lock)" = 36afed105a8d03446848fe2f6580b1ec76d7497d
-          cp package.json /tmp/quirk-original-package.json
-          # Keep the resolved compatible test stack from the preceding trial.
-          # Select a published stable AI SDK 5 / Fal 1 pair; check metadata and
-          # actual resolved security floors rather than force provider internals.
-          python - <<'PY'
-          import json, re, subprocess
-          from pathlib import Path
-          def npm(*args):
-              return json.loads(subprocess.check_output(["npm","view",*args,"--json"],text=True))
-          def version(v):
-              assert re.fullmatch(r"\d+\.\d+\.\d+",v),v
-              return tuple(map(int,v.split(".")))
-          def latest_major(name,major):
-              raw=npm(f"{name}@{major}","version")
-              arr=raw if isinstance(raw,list) else [raw]
-              found=[v for v in arr if re.fullmatch(r"\d+\.\d+\.\d+",v) and version(v)[0]==major]
-              assert found,name
-              return max(found,key=version)
-          def metadata(name,v):
-              raw=npm(f"{name}@{v}","version","dependencies","peerDependencies","engines")
-              return {"version":raw} if isinstance(raw,str) else raw
-          ai=latest_major("ai",5)
-          fal=latest_major("@ai-sdk/fal",1)
-          assert version(ai)>=(5,0,52)
-          for name,v in [("ai",ai),("@ai-sdk/fal",fal),("zod","4.6.6"),("@t3-oss/env-nextjs","0.13.11"),("@typescript-eslint/parser","8.75.0"),("@typescript-eslint/eslint-plugin","8.75.0")]:
-              d=metadata(name,v)
-              assert d["version"]==v
-              print("REGISTRY_METADATA",name,json.dumps(d,sort_keys=True))
-              if name in ("ai","@ai-sdk/fal"):
-                  deps=d["dependencies"]
-                  # These release lines use provider protocol v2, with patched
-                  # provider-utils 3.x. Do not coerce an incompatible dependency.
-                  assert version(deps["@ai-sdk/provider"])[0]==2
-                  assert version(deps["@ai-sdk/provider-utils"])[0]==3
-                  assert version(deps["@ai-sdk/provider-utils"])>=(3,0,28)
-          p=Path("package.json")
-          d=json.loads(p.read_text())
-          assert d["dependencies"]["next"]=="15.5.29"
-          assert d["overrides"]["sharp"]=="0.35.5"
-          pins={"cross-spawn":"7.1.1","postcss-selector-parser":"6.1.5","undici":"7.30.1","vite":"7.3.7","@typescript-eslint/parser":"8.75.0","@typescript-eslint/eslint-plugin":"8.75.0"}
-          assert not (set(pins)&set(d["overrides"]))
-          d["overrides"].update(pins)
-          for n in ("vitest","@vitest/coverage-v8"):
-              assert d["devDependencies"][n]=="^4.1.11"
-              d["devDependencies"][n]="4.1.12"
-          d["dependencies"].update({"ai":ai,"@ai-sdk/fal":fal,"@t3-oss/env-nextjs":"0.13.11","zod":"4.6.6"})
-          p.write_text(json.dumps(d,indent=2)+"\n")
-          # Use the public v5 Fal image factory documented by the SDK.
-          p=Path("app/api/generate-images/route.ts")
-          s=p.read_text()
-          old="model: fal.imageModel(modelId),"
-          assert s.count(old)==1
-          s=s.replace(old,"model: config.createImageModel(modelId),")
-          p.write_text(s)
-          PY
-          cat > app/api/generate-images/route.test.ts <<'TS'
-          // @vitest-environment node
-          import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-          import { NextRequest } from "next/server";
-          const mocks = vi.hoisted(() => ({
-            generate: vi.fn(),
-            image: vi.fn(() => ({ fixture: "image-model" })),
-            env: { FAL_KEY: "fixture-not-a-live-credential" as string | undefined },
-          }));
-          vi.mock("ai", () => ({ experimental_generateImage: mocks.generate }));
-          vi.mock("@ai-sdk/fal", () => ({
-            createFal: () => ({ image: mocks.image }),
-          }));
-          vi.mock("@/lib/env", () => ({ env: mocks.env }));
-          import { POST } from "./route";
-          const input = { prompt: "fixture", provider: "fal", modelId: "fal-ai/flux/dev" };
-          function req(body: unknown) {
-            return new NextRequest("http://localhost/api/generate-images", {
-              method: "POST", headers: { "content-type": "application/json" },
-              body: JSON.stringify(body),
-            });
-          }
-          describe("image route SDK migration (no real provider requests)", () => {
-            beforeEach(() => {
-              vi.useFakeTimers();
-              vi.clearAllMocks();
-              mocks.env.FAL_KEY = "fixture-not-a-live-credential";
-            });
-            afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); });
-            it("preserves provider, prompt, model factory and base64 response", async () => {
-              mocks.generate.mockResolvedValueOnce({ image: { base64: "Zml4dHVyZQ==" }, warnings: [] });
-              const response = await POST(req(input));
-              expect(response.status).toBe(200);
-              expect(await response.json()).toEqual({ provider: "fal", image: "Zml4dHVyZQ==" });
-              expect(mocks.image).toHaveBeenCalledWith(input.modelId);
-              expect(mocks.generate).toHaveBeenCalledWith(expect.objectContaining({ prompt: input.prompt, size: "1024x1024" }));
-            });
-            it("denies missing parameters without calling the provider", async () => {
-              expect((await POST(req({ ...input, prompt: "" }))).status).toBe(400);
-              expect(mocks.generate).not.toHaveBeenCalled();
-            });
-            it("denies unconfigured generation without a provider call", async () => {
-              mocks.env.FAL_KEY = undefined;
-              expect((await POST(req(input))).status).toBe(503);
-              expect(mocks.generate).not.toHaveBeenCalled();
-            });
-            it("returns a generic provider failure without leaking details", async () => {
-              mocks.generate.mockRejectedValueOnce(new Error("internal fixture"));
-              const response = await POST(req(input));
-              expect(response.status).toBe(500);
-              expect(await response.json()).toEqual({ error: "Failed to generate image. Please try again later." });
-            });
-          });
-          TS
-          cp package.json /tmp/quirk-expected-package.json
-          bun install --lockfile-only --ignore-scripts
-          bun -e '
-            const actual=JSON.parse(await Bun.file("package.json").text());
-            const expected=JSON.parse(await Bun.file("/tmp/quirk-expected-package.json").text());
-            if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("manifest drift");
-            const rows=Object.values(Bun.JSONC.parse(await Bun.file("bun.lock").text()).packages).filter(v=>Array.isArray(v)&&typeof v[0]==="string").map(v=>v[0]);
-            const versions=n=>rows.filter(v=>v.startsWith(n+"@")).map(v=>v.slice(n.length+1));
-            const exact=(n,x)=>{const a=versions(n);if(!a.length||a.some(v=>v!==x))throw Error(n+" unexpected: "+a);};
-            for(const [n,v] of Object.entries({"next":"15.5.29","sharp":"0.35.5","cross-spawn":"7.1.1","postcss-selector-parser":"6.1.5","undici":"7.30.1","vite":"7.3.7","vitest":"4.1.12","@vitest/coverage-v8":"4.1.12","@vitest/mocker":"4.1.12","zod":"4.6.6","ai":actual.dependencies.ai,"@ai-sdk/fal":actual.dependencies["@ai-sdk/fal"],"@typescript-eslint/typescript-estree":"8.75.0"}))exact(n,v);
-            const pv=versions("@ai-sdk/provider-utils");
-            if(!pv.length||pv.some(v=>!/^3\.0\.\d+$/.test(v)||Number(v.split(".")[2])<28))throw Error("provider-utils not on patched line: "+pv);
-            const minimatch=versions("minimatch");
-            if(minimatch.some(v=>/^(7|8|9|10)\./.test(v)||v==="11.0.0"))throw Error("affected minimatch path: "+minimatch);
-            for(const n of ["cross-spawn","vite","vitest","@vitest/mocker","postcss-selector-parser","undici","minimatch","zod","ai","@ai-sdk/fal","@ai-sdk/provider-utils"])console.log(n,versions(n));
-          '
+          test "$(git rev-parse HEAD)" = 89458ffbe7c6eecbb1b6fac2b6fedc5353545ecc
+          test "$(git hash-object package.json)" = 13e81059d9e020158b684affca11f7e70ccc0786
+          test "$(git hash-object bun.lock)" = a49d7b312087d845490983c089a40b8181d93eaa
+          test "$(git hash-object app/api/generate-images/route.ts)" = 57a4615e23bb3cd75d5c3d5b459ed93b4507ecc7
+          test "$(git hash-object app/api/generate-images/route.test.ts)" = 494ab8c27f96757e2f73d5f382869bbd4b58a70b
           bun install --frozen-lockfile --ignore-scripts
-          # Preserve resolver output even when remaining security findings block admission.
-          for path in package.json bun.lock app/api/generate-images/route.ts app/api/generate-images/route.test.ts; do
-            printf 'QUIRK_FILE_BEGIN %s %s\n' "$path" "$(git hash-object "$path")"
-            base64 -w 120 "$path" | sed 's/^/QUIRK_FILE_CHUNK /'
-            printf 'QUIRK_FILE_END %s\n' "$path"
-          done
-          echo 'QUIRK_COMPATIBLE_RESOLUTION_COMPLETE: frozen install only; no admission claim.'
           bun audit
-          # Only run application checks when the full unsuppressed audit passes.
           bun run lint
           bun run type-check
           bun run test:run
-          bun run build
-          echo 'QUIRK_COMPATIBLE_TRIAL_COMPLETE: audit, lint, type, unit and build; E2E and independent review remain separate.'
+          bunx --no-install playwright install --with-deps
+          bun run test:e2e
+          git diff --exit-code
+          echo "QUIRK_EXACT_REPAIR_VERIFIED: frozen install, audit, lint, type, unit and browser E2E; no production admission"
