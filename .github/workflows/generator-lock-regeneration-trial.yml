@@ -1,6 +1,6 @@
-name: Generator isolated registry lock trial
+name: Generator compatible dependency audit trial
 
-# Deliberately limited to this evidence branch. No reusable or scheduled trigger.
+# Evidence branch only. No deployment, secrets, writes or private checkout.
 on:
   push:
     branches: [security/generator-lock-regeneration-20261205]
@@ -13,64 +13,71 @@ jobs:
   generate:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      npm_config_registry: https://registry.npmjs.org/
+      NEXT_TELEMETRY_DISABLED: "1"
+      SKIP_ENV_VALIDATION: "1"
     steps:
-      - name: Checkout public application at reviewed source revision
+      - name: Checkout public Generator exact candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Quirk-Systems/quirk-generator
-          ref: 8b5d979e3c4cb42f076d2bf5836267e290bf873f
+          ref: dc4520559b7fed8177d0241f99a5a05cda842c88
           path: target
           persist-credentials: false
           fetch-depth: 1
 
-      - name: Use application's existing pinned package-manager setup
+      - name: Use existing pinned Bun version
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.3.11
 
-      - name: Generate same-major candidate without lifecycle scripts
+      - name: Use supported Node runtime already used by Generator CI
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Resolve only compatible dependency updates and retain evidence
         working-directory: target
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 8b5d979e3c4cb42f076d2bf5836267e290bf873f
+          test "$(git rev-parse HEAD)" = dc4520559b7fed8177d0241f99a5a05cda842c88
           test "$(bun --version)" = 1.3.11
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          p = Path("package.json")
-          original = p.read_text()
-          d = json.loads(original)
-          assert d["dependencies"]["next"] == "^15.5.27"
-          assert d["devDependencies"]["eslint-config-next"] == "^15.5.27"
-          assert d["overrides"]["sharp"] == "^0.35.4"
-          for before, after in [
-              ('"next": "^15.5.27"', '"next": "15.5.29"'),
-              ('"eslint-config-next": "^15.5.27"', '"eslint-config-next": "15.5.29"'),
-              ('"sharp": "^0.35.4"', '"sharp": "0.35.5"'),
-          ]:
-              assert original.count(before) == 1
-              original = original.replace(before, after)
-          p.write_text(original)
-          PY
-          bun install --lockfile-only --ignore-scripts
+          test "$(git hash-object package.json)" = 507417238e9dc354ac0f49e82724d39a78068811
+          test "$(git hash-object bun.lock)" = 36afed105a8d03446848fe2f6580b1ec76d7497d
+          cp package.json /tmp/quirk-original-package.json
+          bun update cross-spawn vite vitest @vitest/coverage-v8 postcss-selector-parser undici --ignore-scripts
           bun -e '
-            const lock=Bun.JSONC.parse(await Bun.file("bun.lock").text());
-            const entries=Object.entries(lock.packages);
-            const next=entries.filter(([,v])=>Array.isArray(v)&&typeof v[0]==="string"&&v[0].startsWith("next@"));
-            const sharp=entries.filter(([,v])=>Array.isArray(v)&&typeof v[0]==="string"&&v[0].startsWith("sharp@"));
-            if (!next.length || next.some(([,v])=>v[0]!=="next@15.5.29") ||
-                !sharp.length || sharp.some(([,v])=>v[0]!=="sharp@0.35.5")) throw Error("unexpected resolved next/sharp");
-            console.log("Resolved entries:", next.map(([k,v])=>[k,v[0]]), sharp.map(([k,v])=>[k,v[0]]));'
+            const before=JSON.parse(await Bun.file("/tmp/quirk-original-package.json").text());
+            const after=JSON.parse(await Bun.file("package.json").text());
+            const allow=new Set(["vitest","@vitest/coverage-v8"]);
+            for (const key of new Set([...Object.keys(before),...Object.keys(after)])) {
+              if (key!=="devDependencies" && JSON.stringify(before[key])!==JSON.stringify(after[key])) throw Error("unapproved manifest drift: "+key);
+            }
+            for (const key of new Set([...Object.keys(before.devDependencies),...Object.keys(after.devDependencies)])) {
+              if (!allow.has(key) && before.devDependencies[key]!==after.devDependencies[key]) throw Error("unapproved dev dependency change: "+key);
+            }
+            const rows=Object.values(Bun.JSONC.parse(await Bun.file("bun.lock").text()).packages).filter(v=>Array.isArray(v)&&typeof v[0]==="string").map(v=>v[0]);
+            const versions=n=>rows.filter(v=>v.startsWith(n+"@")).map(v=>v.slice(n.length+1));
+            const exact=(n,x)=>{const a=versions(n); if(!a.length||a.some(v=>v!==x))throw Error(n+" unexpected: "+a);};
+            exact("next","15.5.29"); exact("sharp","0.35.5");
+            const vitest=versions("vitest"),coverage=versions("@vitest/coverage-v8");
+            if(!vitest.length||!coverage.length||new Set([...vitest,...coverage]).size!==1||!vitest.every(v=>/^4\./.test(v)))throw Error("Vitest family drift");
+            for(const n of ["cross-spawn","vite","vitest","@vitest/mocker","postcss-selector-parser","undici","minimatch","zod","ai","@ai-sdk/provider-utils"])console.log(n,versions(n));
+          '
           bun install --frozen-lockfile --ignore-scripts
-          test "$(bun -e 'console.log(require("next/package.json").version)')" = 15.5.29
-          test "$(bun -e 'console.log(require("sharp/package.json").version)')" = 0.35.5
-          git diff --stat -- package.json bun.lock
-          # Public repository lock and manifest only, no environment or credentials.
-          # Git blob hashes bind the exact generated bytes for handoff.
+          # Preserve resolver output even when remaining security findings block admission.
           for path in package.json bun.lock; do
             printf 'QUIRK_FILE_BEGIN %s %s\n' "$path" "$(git hash-object "$path")"
             base64 -w 120 "$path" | sed 's/^/QUIRK_FILE_CHUNK /'
             printf 'QUIRK_FILE_END %s\n' "$path"
           done
-          echo 'QUIRK_LOCK_TRIAL_COMPLETE: frozen install without lifecycle scripts; no application build or audit claim.'
+          echo 'QUIRK_COMPATIBLE_RESOLUTION_COMPLETE: frozen install only; no admission claim.'
+          bun audit
+          # Only run application checks when the full unsuppressed audit passes.
+          bun run lint
+          bun run type-check
+          bun run test:run
+          bun run build
+          echo 'QUIRK_COMPATIBLE_TRIAL_COMPLETE: audit, lint, type, unit and build; E2E and independent review remain separate.'
