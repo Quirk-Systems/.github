@@ -275,6 +275,29 @@ class RenewalTests(unittest.TestCase):
         self.renew(head=True, body=True)
         self.assertEqual(self.problems(), [])
 
+    def test_unresolvable_base_fails_loudly(self):
+        self.renew()
+        with self.assertRaises(ValueError) as ctx:
+            self.module.renewal_problems(self.tmp, "origin/maim", [self.path])
+        self.assertIn("does not resolve", str(ctx.exception))
+
+    def test_rename_does_not_launder_a_date_only_renewal(self):
+        self.renew()
+        moved = self.tmp / "docs" / "todos" / "renamed.md"
+        self.git("mv", str(self.path), str(moved))
+        [problem] = self.module.renewal_problems(self.tmp, self.base, [moved])
+        self.assertIn("renamed from docs/todos/fixture.md", problem)
+        self.assertIn("Observed head is unchanged", problem)
+
+    def test_ordinary_document_opting_in_is_not_a_renewal(self):
+        plain = self.tmp / "docs" / "notes.md"
+        plain.write_text("# Notes\n\nPlain prose that later becomes a living document.\n", encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "plain")
+        base = self.git("rev-parse", "HEAD").strip()
+        plain.write_text(GOOD_TODO, encoding="utf-8")
+        self.assertEqual(self.module.renewal_problems(self.tmp, base, [plain]), [])
+
     def test_unchanged_date_and_new_documents_are_not_renewals(self):
         self.assertEqual(self.problems(), [])
         fresh = self.tmp / "docs" / "todos" / "new.md"
