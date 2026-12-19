@@ -4,15 +4,40 @@ Kind: roadmap
 Status: active  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `7c52c0407ea2fa6d3fa99cf13d86492a74733259`
-Reviewed: 2026-10-31
-Review by: 2026-11-03
+Observed head: `45abd75aeea6681f0b3b04fa63e865037620e474`
+Reviewed: 2026-12-19
+Review by: 2027-01-05
 Derived from: `docs/intentions/2026-09-20-evidence-first-planning.md`, `docs/superpowers/plans/2026-09-20-org-control-plane.md`, `docs/governance/TRUTHFUL_TOPOLOGY_CUT_SPEC.md`  
 Authority effect: **none**
 
 The running order for `Quirk-Systems/.github` and `.github-private` as the
 organization's agent-ready control plane. Items move between sections; they
 are never deleted. Each Done item names the evidence that closed it.
+
+## Review — 2026-12-19
+
+**Re-read December 19 by an agent session; not an owner disposition.** Main is
+`45abd75aeea6681f0b3b04fa63e865037620e474`, which merged the October 31 renewal
+([#60](https://github.com/Quirk-Systems/.github/pull/60),
+[#61](https://github.com/Quirk-Systems/.github/pull/61)); no file this document
+derives from changed after that. The November 3 checkpoint lapsed without a
+recorded disposition, and for 46 days the real-date freshness test failed every
+canon pull request. Every owner decision stays open; none is decided here, and
+status is unchanged.
+
+**New evidence for the merge-method decision (VERIFIED in
+`Quirk-Systems/project-scaffold`).** Squash merges left six receipts whose
+subjects are not ancestors of main, so the reusable evidence gate has failed on
+every pull request there since #162 (#164 merged red). The "restricted or not:
+UNKNOWN" item is now an observed failure; the settings readback is still
+owner-only, and so is the repair of those six receipts, which
+`docs/governance/EVIDENCE_BINDING.md` rules out regenerating.
+
+**Date-only renewal is now mechanically rejected.** The pull request carrying
+this renewal adds `scripts/validate_living_docs.py --renewal-base`, run on pull
+requests: a `Review by` moved later without a new `Observed head` and a changed
+body fails. It closes the date-only hole without choosing among the enforcement
+options still awaiting the owner.
 
 ## Review — 2026-10-31
 

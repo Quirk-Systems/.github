@@ -4,11 +4,30 @@ Kind: todo
 Status: candidate  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `d320f775a1be9ca8f6becfc19c84165bed176d1d`
-Reviewed: 2026-10-30
-Review by: 2026-11-03
+Observed head: `45abd75aeea6681f0b3b04fa63e865037620e474`
+Reviewed: 2026-12-19
+Review by: 2027-01-05
 Derived from: `docs/roadmaps/2026-09-20-org-control-plane.md`, `docs/REPOSITORY_STRATEGY.md`, `docs/governance/WORKSPACE_TOOLING.md`  
 Authority effect: **none**
+
+## Review — 2026-12-19
+
+**Re-read December 19 by an agent session; not an owner disposition.** Main is
+`45abd75aeea6681f0b3b04fa63e865037620e474`, which merged the October 31 renewal
+([#60](https://github.com/Quirk-Systems/.github/pull/60),
+[#61](https://github.com/Quirk-Systems/.github/pull/61)); no file this document
+derives from changed after that. The November 3 checkpoint lapsed without a
+recorded disposition, and for 46 days the real-date freshness test failed every
+canon pull request. Every owner decision stays open; none is decided here, and
+status is unchanged.
+
+**New evidence for the merge-method decision (VERIFIED in
+`Quirk-Systems/project-scaffold`).** Squash merges left six receipts whose
+subjects are not ancestors of main, so the reusable evidence gate has failed on
+every pull request there since #162 (#164 merged red). The "restricted or not:
+UNKNOWN" item is now an observed failure; the settings readback is still
+owner-only, and so is the repair of those six receipts, which
+`docs/governance/EVIDENCE_BINDING.md` rules out regenerating.
 
 ## Review — 2026-10-30
 
