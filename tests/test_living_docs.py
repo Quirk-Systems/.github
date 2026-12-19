@@ -217,3 +217,66 @@ class LivingDocumentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RenewalTests(unittest.TestCase):
+    """A renewal must show a re-read: a new observed head and a changed body."""
+
+    NEW_HEAD = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+    def setUp(self):
+        self.module = load_module()
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        (self.tmp / "docs" / "todos").mkdir(parents=True)
+        self.git("init", "-q", "-b", "main")
+        self.path = self.tmp / "docs" / "todos" / "fixture.md"
+        self.path.write_text(GOOD_TODO, encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "base")
+        self.base = self.git("rev-parse", "HEAD").strip()
+
+    def git(self, *args):
+        import subprocess
+        env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+        return subprocess.run(["git", "-C", str(self.tmp), *args], check=True,
+                              capture_output=True, text=True, env=env).stdout
+
+    def renew(self, *, head=False, body=False):
+        text = GOOD_TODO.replace("Review by: 2026-10-04", "Review by: 2026-11-04")
+        if head:
+            text = text.replace("62218674c00d6a9d4c81db13000d25c5f37afc6d", self.NEW_HEAD)
+        if body:
+            text = text.replace("- [ ] first task", "- [ ] first task (re-read 2026-10-04: still open)")
+        self.path.write_text(text, encoding="utf-8")
+
+    def problems(self):
+        return self.module.renewal_problems(self.tmp, self.base, [self.path])
+
+    def test_date_only_renewal_fails(self):
+        self.renew()
+        [problem] = self.problems()
+        self.assertIn("Observed head is unchanged", problem)
+        self.assertIn("body is unchanged", problem)
+
+    def test_new_head_without_disposition_fails(self):
+        self.renew(head=True)
+        [problem] = self.problems()
+        self.assertIn("body is unchanged", problem)
+        self.assertNotIn("Observed head", problem)
+
+    def test_disposition_without_new_head_fails(self):
+        self.renew(body=True)
+        [problem] = self.problems()
+        self.assertIn("Observed head is unchanged", problem)
+
+    def test_reread_renewal_passes(self):
+        self.renew(head=True, body=True)
+        self.assertEqual(self.problems(), [])
+
+    def test_unchanged_date_and_new_documents_are_not_renewals(self):
+        self.assertEqual(self.problems(), [])
+        fresh = self.tmp / "docs" / "todos" / "new.md"
+        fresh.write_text(GOOD_TODO, encoding="utf-8")
+        self.assertEqual(self.module.renewal_problems(self.tmp, self.base, [fresh]), [])

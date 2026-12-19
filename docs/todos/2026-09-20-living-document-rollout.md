@@ -4,15 +4,32 @@ Kind: todo
 Status: active  
 Owner: @bryansayler  
 Repository: `Quirk-Systems/.github`  
-Observed head: `7c52c0407ea2fa6d3fa99cf13d86492a74733259`
-Reviewed: 2026-10-31
-Review by: 2026-11-03
+Observed head: `45abd75aeea6681f0b3b04fa63e865037620e474`
+Reviewed: 2026-12-19
+Review by: 2027-01-05
 Derived from: `docs/goals/2026-09-20-living-documents-validated.md`  
 Authority effect: **none**
 
 Tasks that reach the goal, each small enough for one receipt, plus the items
 only the owner can move. Proof is the command or observation that closes the
 task, recorded in the receipt that ships it.
+
+## Review — 2026-12-19
+
+**Re-read December 19 by an agent session; not an owner disposition.** Main is
+`45abd75aeea6681f0b3b04fa63e865037620e474`, which merged the October 31 renewal
+([#60](https://github.com/Quirk-Systems/.github/pull/60),
+[#61](https://github.com/Quirk-Systems/.github/pull/61)); no file this document
+derives from changed after that. The November 3 checkpoint lapsed without a
+recorded disposition, and for 46 days the real-date freshness test failed every
+canon pull request. Every owner decision stays open; none is decided here, and
+status is unchanged.
+
+**Date-only renewal is now mechanically rejected.** The pull request carrying
+this renewal adds `scripts/validate_living_docs.py --renewal-base`, run on pull
+requests: a `Review by` moved later without a new `Observed head` and a changed
+body fails. It closes the date-only hole without choosing among the enforcement
+options still awaiting the owner.
 
 ## Review — 2026-10-31
 
