@@ -215,10 +215,6 @@ class LivingDocumentTests(unittest.TestCase):
         self.assertEqual(self.module.KIND_SECTIONS["plan"], REQUIRED_SECTIONS["PLAN.md"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class RenewalTests(unittest.TestCase):
     """A renewal must show a re-read: a new observed head and a changed body."""
 
@@ -303,3 +299,42 @@ class RenewalTests(unittest.TestCase):
         fresh = self.tmp / "docs" / "todos" / "new.md"
         fresh.write_text(GOOD_TODO, encoding="utf-8")
         self.assertEqual(self.module.renewal_problems(self.tmp, self.base, [fresh]), [])
+
+    def test_unreadable_base_version_fails_loudly(self):
+        """A path that exists at the base but cannot be read is not a new document."""
+        self.renew()
+        self.git("add", "-A")
+        blob = self.git("rev-parse", f"{self.base}:docs/todos/fixture.md").strip()
+        (self.tmp / ".git" / "objects" / blob[:2] / blob[2:]).unlink()
+        with self.assertRaises(ValueError) as ctx:
+            self.problems()
+        self.assertIn("cannot read docs/todos/fixture.md", str(ctx.exception))
+
+    def close(self, status):
+        self.path.write_text(
+            GOOD_TODO.replace("Status: active", f"Status: {status}")
+            .replace("Reviewed: 2026-09-20", "Reviewed: 2026-10-20")
+            .replace("Review by: 2026-10-04", "Review by: 2026-10-20")
+            .replace("- [ ] first task", f"- [ ] first task ({status}: superseded by another plan)"),
+            encoding="utf-8")
+
+    def test_closing_a_document_is_not_a_renewal(self):
+        for status in ("retired", "done"):
+            with self.subTest(status=status):
+                self.close(status)
+                self.assertEqual(self.problems(), [])
+
+    def test_reopening_a_closed_document_is_a_renewal(self):
+        """Close with a later date, then reopen: the later date still needs a re-read."""
+        self.close("retired")
+        self.git("commit", "-q", "-a", "-m", "retire")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.path.write_text(self.path.read_text(encoding="utf-8").replace("Status: retired", "Status: active"),
+                             encoding="utf-8")
+        [problem] = self.module.renewal_problems(self.tmp, base, [self.path])
+        self.assertIn("reopened", problem)
+        self.assertIn("Observed head is unchanged", problem)
+
+
+if __name__ == "__main__":
+    unittest.main()

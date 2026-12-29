@@ -21,6 +21,8 @@ With --renewal-base REF (a pull request's base), every document whose
 `Review by` date moved later since REF must also show that it was re-read:
 `Observed head` must change and the body must change. Moving the date alone
 is a date-only renewal, which clears staleness without a review, and fails.
+Closing a document (done or retired) is exempt, because a closed document
+cannot go stale; reopening one must show a re-read whatever its date.
 """
 
 import argparse
@@ -183,12 +185,17 @@ def validate_document(path, root=ROOT, today=None, schema=None):
 def renewal_problem(path, root, base_text):
     """Why a renewal against the base version is date-only, or None.
 
-    Only a document whose Review by date moved later is checked; a new
-    document, an unchanged date, or a retirement has nothing to prove.
+    An open document whose Review by date moved later is a renewal. So is a
+    reopened one, whatever its date: otherwise retiring with a later date and
+    reopening would carry that date past the check. A document that is done or
+    retired cannot go stale, so closing it has nothing to prove.
     """
     head_data, head_body = parse_header(path, Path(path).read_text(encoding="utf-8"))
     base_data, base_body = parse_header(path, base_text)
-    if head_data.get("review_by", "") <= base_data.get("review_by", ""):
+    if head_data.get("status") not in OPEN_STATUSES:
+        return None
+    reopened = base_data.get("status") not in OPEN_STATUSES
+    if not reopened and head_data.get("review_by", "") <= base_data.get("review_by", ""):
         return None
     missing = []
     if head_data.get("observed_head") == base_data.get("observed_head"):
@@ -197,8 +204,9 @@ def renewal_problem(path, root, base_text):
         missing.append("the body is unchanged (no disposition recorded)")
     if not missing:
         return None
-    return (f"Review by moved {base_data.get('review_by')} -> {head_data.get('review_by')} "
-            f"but {' and '.join(missing)}: re-read it against the current head and record what changed")
+    change = (f"reopened from {base_data.get('status')}" if reopened
+              else f"Review by moved {base_data.get('review_by')} -> {head_data.get('review_by')}")
+    return f"{change} but {' and '.join(missing)}: re-read it against the current head and record what changed"
 
 
 def _git(root, *args):
@@ -224,11 +232,12 @@ def renamed_from(root, base_ref):
 def renewal_problems(root, base_ref, paths):
     """Date-only renewals among paths, compared with their versions at base_ref.
 
-    A base that does not resolve fails loudly: treating every document as new
-    would let any date-only renewal pass. A renamed document is compared with
-    its base path, so a rename cannot launder a renewal. A document that is new
-    in the range, or was ordinary Markdown at the base and only now opts in,
-    has no earlier renewal to compare and is skipped.
+    A base that does not resolve, or a base version that exists but cannot be
+    read, fails loudly: treating a document as new would let any date-only
+    renewal pass. A renamed document is compared with its base path, so a
+    rename cannot launder a renewal. A document that is new in the range, or
+    was ordinary Markdown at the base and only now opts in, has no earlier
+    renewal to compare and is skipped.
     """
     resolved = _git(root, "rev-parse", "--verify", "--quiet", f"{base_ref}^{{commit}}")
     require(resolved.returncode == 0, f"renewal base {base_ref!r} does not resolve to a commit")
@@ -238,7 +247,10 @@ def renewal_problems(root, base_ref, paths):
     for path in paths:
         relative = path.relative_to(root).as_posix()
         base_path = renames.get(relative, relative)
-        if _git(root, "cat-file", "-e", f"{base}:{base_path}").returncode != 0:
+        # Ask the base tree, not the blob: only an absent path is a new document.
+        listed = _git(root, "ls-tree", "--full-tree", "-z", base, "--", base_path)
+        require(listed.returncode == 0, f"cannot list {base_path} at {base}: {listed.stderr.strip()}")
+        if not listed.stdout:
             continue  # new in this range: nothing to renew
         shown = _git(root, "show", f"{base}:{base_path}")
         require(shown.returncode == 0, f"cannot read {base_path} at {base}: {shown.stderr.strip()}")
