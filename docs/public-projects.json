@@ -1,0 +1,78 @@
+{
+  "observed_on": "2026-12-30",
+  "audience": "public",
+  "projects": [
+    {
+      "name": ".github",
+      "id": 1132789727,
+      "head": "45abd75aeea6681f0b3b04fa63e865037620e474",
+      "section": "Organization guides",
+      "purpose": "Find shared rules, issue templates, workflow definitions and the historical portfolio.",
+      "run": "Use Python 3.12. Run `python scripts/portfolio_report.py --check` to compare the portfolio with its source inventory.",
+      "check": "Run `python scripts/validate_portfolio.py` for the inventory or `scripts/validate.sh` for the full suite. Check any notices about skipped tools."
+    },
+    {
+      "name": "greenfield",
+      "id": 1367805009,
+      "head": "6e6d4b425fe9082d469493d64a5b8e12b15dc9da",
+      "section": "Tools and contracts",
+      "purpose": "Use a Claude Code plugin to write behavioral specifications and test cases from authorized examples.",
+      "run": "Follow the [plugin installation guide](https://github.com/Quirk-Systems/greenfield#installation). In Claude Code, run `/analyze /path/to/example` on a sample you can share with the provider.",
+      "check": "Match a requirement in `workspace/output/specs/` with its test vector and the source evidence in `workspace/provenance/`. The [local plugin manifest](https://github.com/Quirk-Systems/greenfield/blob/main/.claude-plugin/plugin.json) identifies the checkout."
+    },
+    {
+      "name": "project-scaffold",
+      "id": 1061970258,
+      "head": "aafc4dddba08346a2734a9a0f7990cb7a0e22147",
+      "section": "Web apps",
+      "purpose": "Start a Next.js application with a database, example integrations and tests.",
+      "run": "Use Node 24.19.0 and Bun 1.4.3. Run `bun install --frozen-lockfile`, copy `.env.example` to a new `.env` and run `bun run dev`.",
+      "check": "Run `bun run validate` for the identity checks, lint, types, tests and production build."
+    },
+    {
+      "name": "quirk-core",
+      "id": 1330787932,
+      "head": "b3162b0cd6dcc6c07570f240ca33c711ed860f0b",
+      "section": "Tools and contracts",
+      "purpose": "Check the frozen v0.2 contract schemas and fixtures.",
+      "run": "In a fresh Python 3.12 environment run `python -m pip install 'jsonschema>=4.23,<5'`, then `python contracts/v0.2/check-contract-tranche.py`.",
+      "check": "Look for `fixture cases=36 mismatches=0` and `PASS frozen-contracts-v0.2`."
+    },
+    {
+      "name": "quirk-exchange",
+      "id": 1517033112,
+      "head": "b4a4572beae8772f9fcbb9b4be5dd2b606a6ff32",
+      "section": "Tools and contracts",
+      "purpose": "Find a reusable workflow and try it in a temporary workspace.",
+      "run": "Use Node 22 or newer. Run `npm run demo` or open `Exchange.html` locally.",
+      "check": "Run `npm test`. The [source example](https://github.com/Quirk-Systems/quirk-exchange#run-directly-from-source) also exercises a revision check."
+    },
+    {
+      "name": "quirk-feed",
+      "id": 1243503768,
+      "head": "675fbe12041cd056b5893de30b6ea037e8b2b380",
+      "section": "Web apps",
+      "purpose": "Publish a short post to a local SQLite timeline.",
+      "run": "With Node 24.21.0 and Bun 1.4.2, run `bun install --frozen-lockfile`, then `bun run dev`. Use a writable local disk. No environment file is needed.",
+      "check": "Run `bun run validate`. Post two sample messages locally and check that the second appears first."
+    },
+    {
+      "name": "quirk-generator",
+      "id": 1069137371,
+      "head": "8b5d979e3c4cb42f076d2bf5836267e290bf873f",
+      "section": "Web apps",
+      "purpose": "Compare image model outputs for one prompt.",
+      "run": "Use Node 22 and Bun 1.3.11. Run `bun install`, copy `.env.example` to a new `.env` and run `bun run dev`. Live generation requires a personal `FAL_KEY` and can incur charges.",
+      "check": "Run `bun run validate`. Without a key the app opens and a generation request returns HTTP 503."
+    },
+    {
+      "name": "quirk-os",
+      "id": 1316241620,
+      "head": "6bf8d4fd45231faba4b95babdb8df8a11fdef915",
+      "section": "Tools and contracts",
+      "purpose": "Explore how proposed agents declare their skills, tools and limits.",
+      "run": "Read the [agent guide](https://github.com/Quirk-Systems/quirk-os/blob/main/agents/README.md). For the candidate checks, activate a Python 3.13 environment and run `python -m pip install -r requirements-evals.txt`.",
+      "check": "Run `python -m unittest tests.test_agent_manifest -v` and expect `OK`. This check activates no agent."
+    }
+  ]
+}

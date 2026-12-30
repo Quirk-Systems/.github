@@ -1,0 +1,121 @@
+import contextlib
+import copy
+import importlib.util
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("project_guide", ROOT / "scripts/project_guide.py")
+guide = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(guide)
+
+
+class ProjectGuideTests(unittest.TestCase):
+    def setUp(self):
+        self.inventory = guide.read(ROOT / ".quirk/repositories.json")
+        self.public = guide.read(ROOT / "docs/public-projects.json")
+        self.rows = guide.projects(self.inventory, self.public)
+
+    def test_public_projection_is_current_and_reproducible(self):
+        self.assertEqual(guide.main(["--check"]), 0)
+        outside = {r["name"] for r in self.rows if r["status"] == "OBSERVED_UNCLASSIFIED"}
+        self.assertEqual(outside, {"greenfield", "quirk-exchange"})
+        self.public["projects"].reverse()
+        page = guide.render(guide.projects(self.inventory, self.public), self.public["observed_on"])
+        self.assertEqual(page, (ROOT / "docs/PROJECTS.md").read_text(encoding="utf-8"))
+        self.assertEqual(page.count("### ["), len(self.rows))
+        self.assertEqual(page.count("- **Check**"), len(self.rows))
+        for row in self.rows:
+            self.assertIn(f"/{row['name']}/tree/{row['head']}", page)
+        for item in self.inventory["repositories"]:
+            if item["visibility"] == "private":
+                self.assertNotIn(f"github.com/{item['repository']}/", page)
+        self.assertIn("[public project guide](PROJECTS.md)", (ROOT / "docs/PORTFOLIO.md").read_text(encoding="utf-8"))
+
+    def test_bad_rows_are_rejected(self):
+        for field, value in (("purpose", " "), ("run", ""), ("check", "two\nlines"), ("name", "../other"),
+                             ("head", "main"), ("id", True), ("guide_pr", 0), ("section", "Undecided"),
+                             ("owner", "someone")):
+            data = copy.deepcopy(self.public)
+            data["projects"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                guide.projects(self.inventory, data)
+        self.public["projects"].pop()
+        with self.assertRaisesRegex(ValueError, "reviewed public set"):
+            guide.projects(self.inventory, self.public)
+
+    def test_visibility_names_and_ids_cannot_collide(self):
+        first, second = self.public["projects"][:2]
+        self.public["projects"].append(dict(first, id=9000))
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            guide.projects(self.inventory, self.public)
+        self.public["projects"].pop()
+        first["id"] = second["id"]
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            guide.projects(self.inventory, self.public)
+        self.public["audience"] = "internal"
+        with self.assertRaisesRegex(ValueError, "audience"):
+            guide.projects(self.inventory, self.public)
+
+    def test_export_checks_coverage_even_for_unlisted_names(self):
+        pages = [[{"name": r["name"], "full_name": f"Quirk-Systems/{r['name']}",
+                   "id": r["id"], "visibility": "public"}] for r in self.rows]
+        pages.append([{"name": "sample", "full_name": "Quirk-Systems/sample", "id": 42, "visibility": "private"}])
+        guide.reconcile(self.rows, pages, members=False)
+        with self.assertRaisesRegex(ValueError, "sample"):
+            guide.reconcile(self.rows, pages, members=True)
+        for field, value in (("id", 1), ("full_name", "other/name"), ("visibility", "private")):
+            changed = copy.deepcopy(pages)
+            changed[0][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                guide.reconcile(self.rows, changed, members=False)
+        with self.assertRaises(ValueError):
+            guide.reconcile(self.rows, pages[1:], members=False)
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            guide.reconcile(self.rows, pages + pages, members=False)
+
+    def test_members_output_and_json_are_scoped_to_the_internal_checkout(self):
+        # Fictional content for every reserved slot. No member project notes are needed by public CI.
+        private = [r["repository"].split("/")[1] for r in self.inventory["repositories"]
+                   if r["scope"] == "organization" and r["visibility"] == "private"]
+        records = [{"name": name, "head": "a" * 40, "id": i + 1, "section": "Related resources",
+                    "purpose": "Example only.", "run": "Read the example.", "check": "Inspect one result."}
+                   for i, name in enumerate([*private, "new-sample"])]
+        records[-1]["guide_pr"] = 2
+        data = {"audience": "internal", "observed_on": "2026-12-01", "projects": records}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / ".quirk").mkdir()
+            (root / "docs/member-projects.json").write_text(json.dumps(data), encoding="utf-8")
+            manifest = root / ".quirk/manifest.json"
+            manifest.write_text('{"repository":"Quirk-Systems/.github","data_classification":"public"}', encoding="utf-8")
+            args = ["--members-root", tmp]
+            page = root / "docs/PORTFOLIO.md"
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(guide.main([*args, "--write"]), 1)
+            self.assertFalse(page.exists())
+            manifest.write_text('{"repository":"Quirk-Systems/.github-private","data_classification":"internal"}', encoding="utf-8")
+            self.assertEqual(guide.main([*args, "--write"]), 0)
+            self.assertEqual(guide.main(args), 0)
+            self.assertIn("new-sample/pull/2", page.read_text(encoding="utf-8"))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(guide.main([*args, "--json"]), 0)
+            rows = {row["name"]: row for row in json.loads(out.getvalue())}
+            self.assertEqual(set(rows), set(private) | {"new-sample"} | {r["name"] for r in self.rows})
+            self.assertEqual(rows["new-sample"]["status"], "OBSERVED_UNCLASSIFIED")
+            self.assertNotIn("new-sample", (ROOT / "docs/PROJECTS.md").read_text(encoding="utf-8"))
+            page.write_text("old", encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(guide.main([*args, "--check"]), 1)
+            self.assertEqual(page.read_text(encoding="utf-8"), "old")
+        records.pop(0)
+        with self.assertRaisesRegex(ValueError, "omits"):
+            guide.projects(self.inventory, self.public, data)
+
+
+if __name__ == "__main__":
+    unittest.main()

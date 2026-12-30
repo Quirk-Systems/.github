@@ -46,6 +46,7 @@ def render(data):
 
     lifecycle = Counter(entry["lifecycle"] for entry in repos)
     owner_states = Counter(entry["owner"]["state"] for entry in repos)
+    lines += ["For setup instructions and checks, open the [public project guide](PROJECTS.md). It includes public projects outside this historical snapshot.", ""]
     lines += ["## Summary", "", "| Measure | Count |", "| --- | --- |"]
     lines.append(f"| Inventory repositories | {len(repos)} |")
     lines.append(f"| Organization repositories | {scope['expected_organization_repository_count']} |")
