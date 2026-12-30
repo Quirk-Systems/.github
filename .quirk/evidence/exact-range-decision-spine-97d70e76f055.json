@@ -1,0 +1,101 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.exact-range-decision-spine.97d70e76f055",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "3950876226f76dbbb548dc6c5a788a501cccbe64",
+    "commit": "97d70e76f05554d3d137f2b1df1850d41b622371",
+    "changed_paths": [
+      "README.md",
+      "docs/PORTFOLIO.md",
+      "docs/PROJECTS.md",
+      "docs/public-projects.json",
+      "scripts/portfolio_report.py",
+      "scripts/project_guide.py",
+      "tests/test_project_guide.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.exact-range-decision-spine.97d70e76f055",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The exact-range evidence, governed-decision, documentation, and interoperability controls are bound to the cited subject bytes.",
+      "evidence_paths": [
+        "README.md",
+        "docs/PORTFOLIO.md",
+        "docs/PROJECTS.md",
+        "docs/public-projects.json",
+        "scripts/portfolio_report.py",
+        "scripts/project_guide.py",
+        "tests/test_project_guide.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "state": "present",
+      "git_blob": "bb02160c36463ebee1a668678da9258978026d48",
+      "sha256": "sha256:75d0acbe9d4d751fb9663e9561cfb8c279b36672629c297753c866aee3aecfa6"
+    },
+    {
+      "path": "docs/PORTFOLIO.md",
+      "state": "present",
+      "git_blob": "4fc89fa85da251e593af47ea219f0710d76541df",
+      "sha256": "sha256:0db00a5b28c192c70cea17eea8b44f78c702aa98b43bf78359d7b1256e7b88f2"
+    },
+    {
+      "path": "docs/PROJECTS.md",
+      "state": "present",
+      "git_blob": "faec4b0e2c96a1b961075cd26372374bbd73ce53",
+      "sha256": "sha256:93529964b0fde2accb21a6308c73075cbe1e0937c8846b852d4a396199aa1029"
+    },
+    {
+      "path": "docs/public-projects.json",
+      "state": "present",
+      "git_blob": "0ea9f8045e1c4db49a470883a3e8d893129a5c13",
+      "sha256": "sha256:a70e8707f4b8a469019dca03d4b46fb73910524908dfc711591cf40436f05411"
+    },
+    {
+      "path": "scripts/portfolio_report.py",
+      "state": "present",
+      "git_blob": "f0b1ac0016e300a0bd029bfe3fa7f9ec3903df99",
+      "sha256": "sha256:b0b5e08903d6f432fc8a54be536cde42dd3f0d0773bfc5d25eeba59d53b4b295"
+    },
+    {
+      "path": "scripts/project_guide.py",
+      "state": "present",
+      "git_blob": "a4273e422f8a5eda051578f6bc31ee7695f26503",
+      "sha256": "sha256:7b2a0f2819a82a13365a1b59e068949adf1eac62f5513cbaeeabc68da1e08794"
+    },
+    {
+      "path": "tests/test_project_guide.py",
+      "state": "present",
+      "git_blob": "61c503a1f4366fe8cc486f49bee4abc14cfdf0e5",
+      "sha256": "sha256:db0f7886aaf230e6e655917a7628b9ba043a246364fa419fc0e2d030ed021605"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python -m unittest discover -s tests -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_governed_decisions.py --repository Quirk-Systems/.github --root . --decisions .quirk/decisions",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-30T20:39:53Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:070c7e5288a83a8e2188496eefd23a4b2c86d41dff9984d744d6e3e76cd43dde"
+}
