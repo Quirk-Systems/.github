@@ -35,6 +35,24 @@ class ProjectGuideTests(unittest.TestCase):
                 self.assertNotIn(f"github.com/{item['repository']}/", page)
         self.assertIn("[public project guide](PROJECTS.md)", (ROOT / "docs/PORTFOLIO.md").read_text(encoding="utf-8"))
 
+    def test_intro_paragraphs_preserve_sentence_boundaries(self):
+        public = guide.render(self.rows, self.public["observed_on"])
+        member = guide.render(self.rows, self.public["observed_on"], "2026-12-30")
+        shared = [
+            "Choose a project by task or search this page for its name. Each heading opens the current README. " +
+            "Source links pin the revision inspected. Use the commands from the project root unless indicated.",
+            "**Observed** means `OBSERVED_UNCLASSIFIED`. These notes describe what you can inspect. " +
+            "They assign no owner, lifecycle or approval. Check results depend on your checkout and environment.",
+        ]
+        internal = ("For a README-only checkout, run `git ls-tree -r --name-only HEAD`. "
+                    + "Expect only `README.md` at the cited revision. "
+                    + "A guide PR is a proposed introduction and can change independently of the cited source.")
+        for paragraph in shared:
+            self.assertEqual(public.splitlines().count(paragraph), 1)
+            self.assertEqual(member.splitlines().count(paragraph), 1)
+        self.assertNotIn(internal, public.splitlines())
+        self.assertEqual(member.splitlines().count(internal), 1)
+
     def test_bad_rows_are_rejected(self):
         for field, value in (("purpose", " "), ("run", ""), ("check", "two\nlines"), ("name", "../other"),
                              ("head", "main"), ("id", True), ("guide_pr", 0), ("section", "Undecided"),

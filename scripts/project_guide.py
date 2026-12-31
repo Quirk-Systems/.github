@@ -126,14 +126,14 @@ def render(rows, public_date, member_date=None):
         (f"**Internal** · Public projects observed {public_date} · [Member notes](member-projects.json) observed {member_date}"
          if member_date else f"[Public notes](public-projects.json) observed {public_date}"),
         "",
-        "Choose a project by task or search this page for its name. Each heading opens the current README. "
-        "Source links pin the revision inspected. Use the commands from the project root unless indicated.",
+        ("Choose a project by task or search this page for its name. Each heading opens the current README. "
+         + "Source links pin the revision inspected. Use the commands from the project root unless indicated."),
         "",
         f"{len(rows)} repositories · {listed} listed in the [historical inventory]({URL}.github/blob/main/.quirk/repositories.json) "
         f"· {len(rows) - listed} observed outside it.",
         "",
-        "**Observed** means `OBSERVED_UNCLASSIFIED`. These notes describe what you can inspect. "
-        "They assign no owner, lifecycle or approval. Check results depend on your checkout and environment.",
+        ("**Observed** means `OBSERVED_UNCLASSIFIED`. These notes describe what you can inspect. "
+         + "They assign no owner, lifecycle or approval. Check results depend on your checkout and environment."),
         "",
     ]
     for title, items in sections.items():
@@ -142,8 +142,8 @@ def render(rows, public_date, member_date=None):
     if member_date:
         lines.extend([
             "",
-            "For a README-only checkout, run `git ls-tree -r --name-only HEAD`. Expect only `README.md` at the cited revision. "
-            "A guide PR is a proposed introduction and can change independently of the cited source.",
+            ("For a README-only checkout, run `git ls-tree -r --name-only HEAD`. Expect only `README.md` at the cited revision. "
+             + "A guide PR is a proposed introduction and can change independently of the cited source."),
         ])
     for title, items in sections.items():
         if not items:
