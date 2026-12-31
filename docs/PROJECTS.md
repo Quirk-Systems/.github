@@ -22,7 +22,7 @@ Use a fresh checkout and keep existing environment files intact. Start one devel
 
 Start a Next.js application with a database, example integrations and tests.
 
-- **Run** Use Node 24.19.0 and Bun 1.4.3. Run `bun install --frozen-lockfile`, copy `.env.example` to a new `.env` and run `bun run dev`.
+- **Run** Use Node 24.19.0 and Bun 1.4.3. Run `bun install --frozen-lockfile` and copy `.env.example` to a new `.env`. For local development, start the loopback-only database with `docker compose up -d --wait db`, set `DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres` in the new local environment file (adjust if using a different local password), then run `bun run dev`, which runs migrations first.
 - **Check** Run `bun run validate` for the identity checks, lint, types, tests and production build.
 
 [Public source `aafc4ddd`](https://github.com/Quirk-Systems/project-scaffold/tree/aafc4dddba08346a2734a9a0f7990cb7a0e22147) · Listed
@@ -94,6 +94,6 @@ These repositories contain documentation and checks. They have no application se
 Find shared rules, issue templates, workflow definitions and the historical portfolio.
 
 - **Start** Use Python 3.12. Run `python scripts/portfolio_report.py --check` to compare the portfolio with its source inventory.
-- **Check** Run `python scripts/validate_portfolio.py` for the inventory or `scripts/validate.sh` for the full suite. Check any notices about skipped tools.
+- **Check** Run `python scripts/validate_portfolio.py` for the inventory. The observed source revision predates living-document renewal, so its strict freshness gate is expected to fail after the recorded review deadline. For the full suite, use the [verified renewal merge](https://github.com/Quirk-Systems/.github/tree/141c1ccd1ac79c7c334f88f6937f4b9b372dd919) and run `scripts/validate.sh`. Check any notices about skipped tools.
 
 [Public source `45abd75a`](https://github.com/Quirk-Systems/.github/tree/45abd75aeea6681f0b3b04fa63e865037620e474) · Listed

@@ -7,6 +7,7 @@ output always stays in the checkout that supplied the internal notes.
 
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import date
@@ -169,12 +170,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--members-root", type=Path, help="Path to the members-only governance checkout")
     parser.add_argument("--inventory", type=Path, help="Compare with a paginated GitHub export (use - for stdin)")
+    parser.add_argument("--json-output", help="New JSON filename in the members checkout root (member export only)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Fail on a missing or stale page (default)")
     mode.add_argument("--write", action="store_true", help="Regenerate the selected page")
-    mode.add_argument("--json", action="store_true", help="Print the selected project notes with inventory status")
+    mode.add_argument("--json", action="store_true", help="Export project notes with inventory status (public stdout or member file)")
     args = parser.parse_args(argv)
     try:
+        if args.json_output is not None:
+            if not args.json or args.members_root is None:
+                raise ValueError("--json-output requires --json and --members-root")
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.json", args.json_output):
+                raise ValueError("Use a new JSON filename in the members checkout root")
+        elif args.json and args.members_root is not None:
+            raise ValueError("Member JSON exports require --json-output")
         public = read(ROOT / "docs/public-projects.json")
         registry = read(ROOT / ".quirk/repositories.json")
         internal = None
@@ -194,11 +203,22 @@ def main(argv=None):
             pages = json.load(sys.stdin) if str(args.inventory) == "-" else read(args.inventory)
             reconcile(rows, pages, internal is not None)
         if args.json:
-            print(json.dumps(rows, indent=2, ensure_ascii=False))
+            payload = json.dumps(rows, indent=2, ensure_ascii=False) + "\n"
+            if internal is None:
+                print(payload, end="")
+            else:
+                # Exclusive creation prevents overwriting files, following existing
+                # symlinks or writing through an existing hard link.
+                destination = root / args.json_output
+                with os.fdopen(os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600),
+                               "w", encoding="utf-8", newline="\n") as handle:
+                    handle.write(payload)
             return 0
         page = render(rows, public["observed_on"], internal["observed_on"] if internal else None)
         if output.is_symlink():
             raise ValueError("Refusing a symlink as the guide output")
+        if output.exists() and output.stat().st_nlink != 1:
+            raise ValueError("Refusing a multiply linked guide output")
         if args.write:
             output.write_text(page, encoding="utf-8", newline="\n")
         elif not output.is_file() or output.read_bytes() != page.encode("utf-8"):

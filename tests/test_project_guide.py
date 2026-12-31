@@ -120,9 +120,30 @@ class ProjectGuideTests(unittest.TestCase):
             self.assertEqual(guide.main([*args, "--write"]), 0)
             self.assertEqual(guide.main(args), 0)
             self.assertIn("new-sample/pull/2", page.read_text(encoding="utf-8"))
-            with contextlib.redirect_stdout(io.StringIO()) as out:
-                self.assertEqual(guide.main([*args, "--json"]), 0)
-            rows = {row["name"]: row for row in json.loads(out.getvalue())}
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(guide.main([*args, "--json"]), 1)
+                for destination in ("../outside.json", "/tmp/outside.json", "docs/outside.json", ".hidden.json"):
+                    self.assertEqual(guide.main([*args, "--json", "--json-output", destination]), 1)
+                self.assertEqual(guide.main(["--json", "--json-output", "public.json"]), 1)
+                export = root / "export.json"
+                self.assertEqual(guide.main([*args, "--json", "--json-output", export.name]), 0)
+                original = export.read_bytes()
+                self.assertEqual(export.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(guide.main([*args, "--json", "--json-output", export.name]), 1)
+                link = root / "link.json"
+                link.symlink_to(export)
+                self.assertEqual(guide.main([*args, "--json", "--json-output", link.name]), 1)
+                self.assertEqual(export.read_bytes(), original)
+            self.assertEqual(out.getvalue(), "")
+            # A linked target must not redirect generated member content outside the docs.
+            outside = root / "outside.md"
+            outside.write_text("unchanged", encoding="utf-8")
+            page.unlink()
+            page.hardlink_to(outside)
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(guide.main([*args, "--write"]), 1)
+            self.assertEqual(outside.read_text(encoding="utf-8"), "unchanged")
+            rows = {row["name"]: row for row in json.loads(original)}
             self.assertEqual(set(rows), set(private) | {"new-sample"} | {r["name"] for r in self.rows})
             self.assertEqual(rows["new-sample"]["status"], "OBSERVED_UNCLASSIFIED")
             self.assertNotIn("new-sample", (ROOT / "docs/PROJECTS.md").read_text(encoding="utf-8"))
