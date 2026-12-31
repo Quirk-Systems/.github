@@ -36,6 +36,14 @@ jobs:
           --root .
           --decisions .quirk/decisions
 
+      - name: Reject date-only living-document renewals
+        # A Review by date moved later must come with a new Observed head and a
+        # changed body; scripts/validate_living_docs.py --renewal-base.
+        if: github.event_name == 'pull_request'
+        env:
+          RANGE_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/validate_living_docs.py --renewal-base "$RANGE_BASE"
+
       - name: Validate evidence receipts on main
         if: github.event_name != 'pull_request'
         run: >-

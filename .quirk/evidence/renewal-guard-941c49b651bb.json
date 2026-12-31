@@ -1,0 +1,114 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.renewal-guard.941c49b651bb",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "45abd75aeea6681f0b3b04fa63e865037620e474",
+    "commit": "941c49b651bb69daa20066f38e3c2c436e87d248",
+    "changed_paths": [
+      ".github/workflows/governance-contracts.yml",
+      "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "docs/todos/2026-09-20-living-document-rollout.md",
+      "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "scripts/validate.sh",
+      "scripts/validate_living_docs.py",
+      "tests/test_living_docs.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.renewal-guard.941c49b651bb",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "validate_living_docs.py --renewal-base rejects a Review by moved later without a new Observed head and a changed body (five unit tests; disabling the check fails three). The four lapsed living documents are renewed against 45abd75 with dated agent dispositions; statuses and owner decisions are unchanged and no owner approval is claimed. validate.sh exits 0 with LIVING_DOCS_BASE=origin/main; 238 tests pass on Python 3.12; actionlint and zizmor are clean on governance-contracts.yml.",
+      "evidence_paths": [
+        ".github/workflows/governance-contracts.yml",
+        "docs/intentions/2026-09-20-evidence-first-planning.md",
+        "docs/roadmaps/2026-09-20-org-control-plane.md",
+        "docs/todos/2026-09-20-living-document-rollout.md",
+        "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+        "scripts/validate.sh",
+        "scripts/validate_living_docs.py",
+        "tests/test_living_docs.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".github/workflows/governance-contracts.yml",
+      "state": "present",
+      "git_blob": "5b623966e4e0f66db16b8fb8e494b12c71e6084b",
+      "sha256": "sha256:5208e975d33f48977d4097a67cfeb280a1763a5beac6aa44802cb27f391f4642"
+    },
+    {
+      "path": "docs/intentions/2026-09-20-evidence-first-planning.md",
+      "state": "present",
+      "git_blob": "6da6f482bad14c35e057af994ce59ea27b147703",
+      "sha256": "sha256:110d4c3392e1d1c690627e1075408fc7848eeba671b183549303423e5b67a239"
+    },
+    {
+      "path": "docs/roadmaps/2026-09-20-org-control-plane.md",
+      "state": "present",
+      "git_blob": "61d28c4452c10064d5e8835c847dfe3af2906375",
+      "sha256": "sha256:a5c1339639c5d4c3bf3738f157a2c45871d746be96cc8ffdaba3e00dbff63d12"
+    },
+    {
+      "path": "docs/todos/2026-09-20-living-document-rollout.md",
+      "state": "present",
+      "git_blob": "a4528c12b55ba7c3484d943a6c2dcb32af66ebd1",
+      "sha256": "sha256:885929693d9c141ffca3c83aef1f64c8ca3ae19741a86302ea6da918c20d7a77"
+    },
+    {
+      "path": "docs/todos/2026-10-03-workspace-portfolio-plans.md",
+      "state": "present",
+      "git_blob": "96d8816a7fdea657248000d0b1313dfa93f2d127",
+      "sha256": "sha256:d80a322548ed96bcbf40409aee14f97f45a4700472d5fee4473dc382bb996f36"
+    },
+    {
+      "path": "scripts/validate.sh",
+      "state": "present",
+      "git_blob": "fac2a9cf31aa15e90cfc26ab59747e7fcccbd81d",
+      "sha256": "sha256:c36d72293be766767e98cfbe9a7e7ef9a91531b0e573488c469c30552a517022"
+    },
+    {
+      "path": "scripts/validate_living_docs.py",
+      "state": "present",
+      "git_blob": "4a355b3fe4d4e2c4b6dd92488825b1623940c0b4",
+      "sha256": "sha256:64051d99faf35a07eb82b664094260a999d11dd77d0314bc6976810d966d9be6"
+    },
+    {
+      "path": "tests/test_living_docs.py",
+      "state": "present",
+      "git_blob": "4ed2cdd89224e6449ca0e1b5fd6d6839742cec20",
+      "sha256": "sha256:f2b636c89fb13ae246e8b4e661b7ad2ed3a67af6ea0f04a9f303c321a7487b7f"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "LIVING_DOCS_BASE=origin/main scripts/validate.sh",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "uv run --python 3.12 -m unittest discover -s tests",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "actionlint .github/workflows/governance-contracts.yml",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-19T13:24:27Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:085d7f467c8e4bfbc1d521a6415e51a1bf7b620a70fbd065b25d452eef9ce1b2"
+}
