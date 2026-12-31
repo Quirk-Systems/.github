@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 from datetime import date
@@ -171,6 +172,13 @@ def write_page(output, page):
     # A fresh, exclusive temporary file in the trusted checkout directory keeps
     # the destination inode untouched even if a link appears after inspection.
     # Same-directory replacement does not follow the destination symlink.
+    try:
+        previous = output.lstat()
+    except FileNotFoundError:
+        previous = None
+    if previous is not None and (not stat.S_ISREG(previous.st_mode) or previous.st_nlink != 1):
+        raise ValueError("Expected a single regular file as the guide output")
+
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -179,6 +187,11 @@ def write_page(output, page):
         ) as handle:
             temporary = Path(handle.name)
             handle.write(page)
+            # Preserve normal read/write bits on an existing guide, without
+            # granting execute or special bits. A new file stays private.
+            if previous is not None and hasattr(os, "fchmod"):
+                handle.flush()
+                os.fchmod(handle.fileno(), previous.st_mode & 0o666)
         os.replace(temporary, output)
         temporary = None
     finally:

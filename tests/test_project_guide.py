@@ -4,9 +4,8 @@ import importlib.util
 import io
 import json
 import tempfile
-import unittest
 from pathlib import Path
-from unittest import mock
+from unittest import TestCase, main, mock, skipUnless
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("project_guide", ROOT / "scripts/project_guide.py")
@@ -14,7 +13,7 @@ guide = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(guide)
 
 
-class ProjectGuideTests(unittest.TestCase):
+class ProjectGuideTests(TestCase):
     def setUp(self):
         self.inventory = guide.read(ROOT / ".quirk/repositories.json")
         self.public = guide.read(ROOT / "docs/public-projects.json")
@@ -47,6 +46,30 @@ class ProjectGuideTests(unittest.TestCase):
                     self.assertEqual(output.stat().st_nlink, 1)
                     self.assertEqual(output.read_bytes(), b"generated\n")
                     self.assertEqual(set(root.iterdir()), {output, outside})
+
+    @skipUnless(hasattr(guide.os, "fchmod"), "POSIX file modes")
+    def test_atomic_write_preserves_existing_access_and_starts_private(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "guide.md"
+            guide.write_page(output, "new\n")
+            self.assertEqual(output.stat().st_mode & 0o077, 0)
+            for mode in (0o644, 0o640, 0o664, 0o600, 0o444, 0o755):
+                with self.subTest(mode=oct(mode)):
+                    output.chmod(mode)
+                    guide.write_page(output, "fresh\n")
+                    self.assertEqual(output.stat().st_mode & 0o7777, mode & 0o666)
+                    self.assertEqual(output.read_bytes(), b"fresh\n")
+
+    @skipUnless(hasattr(guide.os, "fchmod"), "POSIX file modes")
+    def test_mode_copy_failure_keeps_the_original_and_removes_the_temporary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "guide.md"
+            output.write_text("previous", encoding="utf-8")
+            with mock.patch.object(guide.os, "fchmod", side_effect=PermissionError):
+                with self.assertRaises(PermissionError):
+                    guide.write_page(output, "replacement")
+            self.assertEqual(output.read_bytes(), b"previous")
+            self.assertEqual(list(output.parent.iterdir()), [output])
 
     def test_public_projection_is_current_and_reproducible(self):
         self.assertEqual(guide.main(["--check"]), 0)
@@ -190,4 +213,4 @@ class ProjectGuideTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    main()
