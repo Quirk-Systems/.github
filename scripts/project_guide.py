@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -166,6 +167,25 @@ def render(rows, public_date, member_date=None):
     return "\n".join(lines) + "\n"
 
 
+def write_page(output, page):
+    # A fresh, exclusive temporary file in the trusted checkout directory keeps
+    # the destination inode untouched even if a link appears after inspection.
+    # Same-directory replacement does not follow the destination symlink.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="\n", dir=output.parent,
+            prefix=".project-guide-", suffix=".tmp", delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(page)
+        os.replace(temporary, output)
+        temporary = None
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--members-root", type=Path, help="Path to the members-only governance checkout")
@@ -220,7 +240,7 @@ def main(argv=None):
         if output.exists() and output.stat().st_nlink != 1:
             raise ValueError("Refusing a multiply linked guide output")
         if args.write:
-            output.write_text(page, encoding="utf-8", newline="\n")
+            write_page(output, page)
         elif not output.is_file() or output.read_bytes() != page.encode("utf-8"):
             raise ValueError(f"{output} is missing or stale. Review the project notes and use --write")
         print(f"{len(rows)} projects in {output}")

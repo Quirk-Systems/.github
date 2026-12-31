@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("project_guide", ROOT / "scripts/project_guide.py")
@@ -18,6 +19,34 @@ class ProjectGuideTests(unittest.TestCase):
         self.inventory = guide.read(ROOT / ".quirk/repositories.json")
         self.public = guide.read(ROOT / "docs/public-projects.json")
         self.rows = guide.projects(self.inventory, self.public)
+
+    def test_atomic_write_never_follows_a_late_destination_link(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "guide.md"
+            outside = root / "outside.md"
+            outside.write_text("unchanged", encoding="utf-8")
+            replace = guide.os.replace
+            for kind in ("symlink", "hardlink"):
+                with self.subTest(kind=kind):
+                    output.write_text("old", encoding="utf-8")
+
+                    def swap_then_replace(source, destination):
+                        destination.unlink()
+                        if kind == "symlink":
+                            destination.symlink_to(outside)
+                        else:
+                            destination.hardlink_to(outside)
+                        replace(source, destination)
+
+                    with mock.patch.object(guide.os, "replace", side_effect=swap_then_replace) as swap:
+                        guide.write_page(output, "generated\n")
+                    swap.assert_called_once()
+                    self.assertEqual(outside.read_text(encoding="utf-8"), "unchanged")
+                    self.assertFalse(output.is_symlink())
+                    self.assertEqual(output.stat().st_nlink, 1)
+                    self.assertEqual(output.read_bytes(), b"generated\n")
+                    self.assertEqual(set(root.iterdir()), {output, outside})
 
     def test_public_projection_is_current_and_reproducible(self):
         self.assertEqual(guide.main(["--check"]), 0)
