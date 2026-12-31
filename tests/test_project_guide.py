@@ -147,10 +147,14 @@ class ProjectGuideTests(unittest.TestCase):
             self.assertEqual(set(rows), set(private) | {"new-sample"} | {r["name"] for r in self.rows})
             self.assertEqual(rows["new-sample"]["status"], "OBSERVED_UNCLASSIFIED")
             self.assertNotIn("new-sample", (ROOT / "docs/PROJECTS.md").read_text(encoding="utf-8"))
+            page.unlink()
             page.write_text("old", encoding="utf-8")
-            with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(page.stat().st_nlink, 1)
+            with contextlib.redirect_stderr(io.StringIO()) as err:
                 self.assertEqual(guide.main([*args, "--check"]), 1)
+            self.assertIn("is missing or stale", err.getvalue())
             self.assertEqual(page.read_text(encoding="utf-8"), "old")
+            self.assertEqual(outside.read_text(encoding="utf-8"), "unchanged")
         records.pop(0)
         with self.assertRaisesRegex(ValueError, "omits"):
             guide.projects(self.inventory, self.public, data)
