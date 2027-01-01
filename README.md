@@ -11,6 +11,26 @@ It is not a runtime and not a product. Everything here has authority effect
 decide. A green check proves what the named tool checked at the named
 revision, nothing more.
 
+## Find and check a project
+
+The [public project guide](docs/PROJECTS.md) gives the purpose, setup and a check for each reviewed project. The [historical portfolio](docs/PORTFOLIO.md) records classifications at its snapshot date. Projects outside that inventory stay `OBSERVED_UNCLASSIFIED`.
+
+Use Python 3.12 at the repository root. This check reads local files and executes no project commands.
+
+```sh
+python scripts/project_guide.py --check
+```
+
+To update the guide, verify each project against its source revision and edit [the public notes](docs/public-projects.json). Run `python scripts/project_guide.py --write` and review the diff. Use `--json` for the entries with inventory status. Review additions to the public list in `scripts/project_guide.py` before including them. Keep nonpublic details in the members’ checkout.
+
+To compare names, IDs and visibility with GitHub, use an authenticated GitHub CLI. The export stays in the pipe.
+
+```sh
+gh api --paginate --slurp 'orgs/Quirk-Systems/repos?type=public&per_page=100' | python scripts/project_guide.py --inventory -
+```
+
+This comparison covers repositories visible to that account. It does not test the projects or update their recorded revisions.
+
 ## Map
 
 | Path | What lives there |
@@ -18,7 +38,8 @@ revision, nothing more.
 | `AGENTS.md`, `CLAUDE.md`, `.claude/` | Instructions every agent reads first; Claude Code settings, guard hook, skill shims |
 | `agents/`, `.github/skills/`, `prompt-packs/` | Org-level Copilot profiles, canonical skills, the eleven-move prompt pack |
 | `.quirk/registry.json` | The Quirk concept registry: the semantic source of truth |
-| `.quirk/repositories.json` → `docs/PORTFOLIO.md` | Portfolio registry and its generated projection, including observed-but-unclassified repositories |
+| [Project guide](docs/PROJECTS.md) | Public starting points, checks and source revisions |
+| [Portfolio](docs/PORTFOLIO.md) | Historical projection of `.quirk/repositories.json` |
 | `.quirk/schemas/` | Closed JSON Schemas: evidence receipts, governed decisions, repository manifests, portfolio, artifact manifests, dataset cards, design tokens, agent tasks |
 | `.quirk/evidence/`, `.quirk/decisions/`, `.quirk/agent-tasks/` | Exact-range receipts, decision records, agent task contracts |
 | `.quirk/design/tokens.json` | Candidate design-token source (contract owned here; visuals owned by `quirk-design`) |

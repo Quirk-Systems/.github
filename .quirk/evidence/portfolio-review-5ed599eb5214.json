@@ -1,0 +1,115 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.portfolio-review.5ed599eb5214",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "141c1ccd1ac79c7c334f88f6937f4b9b372dd919",
+    "commit": "5ed599eb52141ca65db477bc064b671f2bd21491",
+    "changed_paths": [
+      ".quirk/evidence/exact-range-decision-spine-97d70e76f055.json",
+      ".quirk/evidence/portfolio-integration-ea52f7487c28.json",
+      "README.md",
+      "docs/PORTFOLIO.md",
+      "docs/PROJECTS.md",
+      "docs/public-projects.json",
+      "scripts/portfolio_report.py",
+      "scripts/project_guide.py",
+      "tests/test_project_guide.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.portfolio-review.5ed599eb5214",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "The three flagged adjacent string pairs now use explicit concatenation. Public guide regeneration is byte-identical, and the paragraph regression and all 250 unit tests pass. Local optional lint tools were unavailable. No application behavior or acceptance is established.",
+      "evidence_paths": [
+        "README.md",
+        "docs/PORTFOLIO.md",
+        "docs/PROJECTS.md",
+        "docs/public-projects.json",
+        "scripts/portfolio_report.py",
+        "scripts/project_guide.py",
+        "tests/test_project_guide.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".quirk/evidence/exact-range-decision-spine-97d70e76f055.json",
+      "state": "present",
+      "git_blob": "cb0df1d45b4a70933b61ad33df16b92416ac6a7e",
+      "sha256": "sha256:e51a74f1e3f9861d03fd3eae8d0fb4110daf47cf24de49fc92651189bb76eedd"
+    },
+    {
+      "path": ".quirk/evidence/portfolio-integration-ea52f7487c28.json",
+      "state": "present",
+      "git_blob": "d0801b842c48a58c00b872bd63827fba8683005a",
+      "sha256": "sha256:95bdc4aca71dc03f3d236097bb8d8cdc823afb4b132a12c864ee8ca87db63036"
+    },
+    {
+      "path": "README.md",
+      "state": "present",
+      "git_blob": "bb02160c36463ebee1a668678da9258978026d48",
+      "sha256": "sha256:75d0acbe9d4d751fb9663e9561cfb8c279b36672629c297753c866aee3aecfa6"
+    },
+    {
+      "path": "docs/PORTFOLIO.md",
+      "state": "present",
+      "git_blob": "4fc89fa85da251e593af47ea219f0710d76541df",
+      "sha256": "sha256:0db00a5b28c192c70cea17eea8b44f78c702aa98b43bf78359d7b1256e7b88f2"
+    },
+    {
+      "path": "docs/PROJECTS.md",
+      "state": "present",
+      "git_blob": "faec4b0e2c96a1b961075cd26372374bbd73ce53",
+      "sha256": "sha256:93529964b0fde2accb21a6308c73075cbe1e0937c8846b852d4a396199aa1029"
+    },
+    {
+      "path": "docs/public-projects.json",
+      "state": "present",
+      "git_blob": "0ea9f8045e1c4db49a470883a3e8d893129a5c13",
+      "sha256": "sha256:a70e8707f4b8a469019dca03d4b46fb73910524908dfc711591cf40436f05411"
+    },
+    {
+      "path": "scripts/portfolio_report.py",
+      "state": "present",
+      "git_blob": "f0b1ac0016e300a0bd029bfe3fa7f9ec3903df99",
+      "sha256": "sha256:b0b5e08903d6f432fc8a54be536cde42dd3f0d0773bfc5d25eeba59d53b4b295"
+    },
+    {
+      "path": "scripts/project_guide.py",
+      "state": "present",
+      "git_blob": "36e243318bfe264ea1b4e9c282d68799090d4d88",
+      "sha256": "sha256:3ec12ecf84f489eed2daabae3bb203f9204880b34d83499abaad5fd4c48bc331"
+    },
+    {
+      "path": "tests/test_project_guide.py",
+      "state": "present",
+      "git_blob": "f548ad6239e6df05f6520e4a782fe52b120ff346",
+      "sha256": "sha256:5a0f0dfcf5004f9d4b03a4d1495acaa278b5c83cf7f23f6274686a1a1302d0b3"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "LIVING_DOCS_BASE=141c1ccd1ac79c7c334f88f6937f4b9b372dd919 scripts/validate.sh",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 scripts/project_guide.py --check",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2026-12-31T12:22:20Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:d77c10c43227604aaddb509aa989f54850e4291ba2f4c30415ee792c2cf25768"
+}

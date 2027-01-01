@@ -7,6 +7,8 @@ Snapshot: `2026-08-21`
 Authority: `Quirk-Systems/.github`  
 Authority effect: **none**. This page projects the truthful topology inventory; it classifies nothing by itself.
 
+For setup instructions and checks, open the [public project guide](PROJECTS.md). It includes public projects outside this historical snapshot.
+
 ## Summary
 
 | Measure | Count |
