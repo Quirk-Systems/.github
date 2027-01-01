@@ -29,7 +29,7 @@
       "claim_id": "qclaim.actions-pin-update.fbb44bc03772",
       "claim_type": "evidence",
       "authority_effect": "none",
-      "statement": "Applies the thirteen pinned GitHub Actions updates from Dependabot pull request 72 and moves the setup-python test pin to the same v7.1.0 commit. Each new pin was compared with its upstream release tag. Test modules ran one at a time, and tests.test_evidence_receipts ran as eight partitions covering all 31 tests. actionlint was not run. Hosted CI, execution by consumer repositories and merge approval are not established.",
+      "statement": "Applies the thirteen pinned GitHub Actions updates from Dependabot pull request 72 and moves the setup-python test pin to the same commit. Each new pin was compared with its upstream release tag. Test modules ran one at a time, and tests.test_evidence_receipts ran as the eight listed commands, which together cover its 31 tests. actionlint was not run. Hosted CI, execution by consumer repositories and merge approval are not established.",
       "evidence_paths": [
         ".github/workflows/agent-task-dispatch.yml",
         ".github/workflows/codeql.yml",
@@ -159,11 +159,6 @@
         "exit_code": 0
       },
       {
-        "command": "python3 -m unittest tests.test_evidence_receipts",
-        "result": "pass",
-        "exit_code": 0
-      },
-      {
         "command": "python3 -m unittest tests.test_governed_decisions",
         "result": "pass",
         "exit_code": 0
@@ -214,6 +209,46 @@
         "exit_code": 0
       },
       {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_a_correction_is_a_separate_instrument_not_an_annotation tests.test_evidence_receipts.EvidenceReceiptTest.test_correction_requires_reason_observation_and_external_reference tests.test_evidence_receipts.EvidenceReceiptTest.test_generator_refuses_claim_path_outside_subject_diff tests.test_evidence_receipts.EvidenceReceiptTest.test_schema_is_closed_and_matches_exact_contract",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_a_correction_needs_no_evidence_path_and_no_command tests.test_evidence_receipts.EvidenceReceiptTest.test_deleted_receipt_is_exempt_when_the_root_is_the_receipt_directory tests.test_evidence_receipts.EvidenceReceiptTest.test_git_pathspec_magic_filename_cannot_evade_freshness tests.test_evidence_receipts.EvidenceReceiptTest.test_subject_equal_to_range_base_does_not_qualify",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_a_correction_only_pull_request_emits_no_candidate_and_passes tests.test_evidence_receipts.EvidenceReceiptTest.test_deleted_receipt_json_is_not_a_substantive_path tests.test_evidence_receipts.EvidenceReceiptTest.test_later_same_path_change_is_stale_until_a_later_receipt_covers_it tests.test_evidence_receipts.EvidenceReceiptTest.test_truthful_negated_authority_sentence_is_informational_and_accepted",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_a_verified_receipt_records_correction_as_none tests.test_evidence_receipts.EvidenceReceiptTest.test_digest_blob_path_and_order_mutations_fail tests.test_evidence_receipts.EvidenceReceiptTest.test_merged_side_branch_that_restores_the_bytes_is_still_stale tests.test_evidence_receipts.EvidenceReceiptTest.test_unsafe_repository_paths_fail",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_an_unverified_receipt_records_a_failed_command_as_failed tests.test_evidence_receipts.EvidenceReceiptTest.test_duplicate_claim_and_receipt_ids_fail tests.test_evidence_receipts.EvidenceReceiptTest.test_missing_or_failed_command_and_structural_authority_effect_fail tests.test_evidence_receipts.EvidenceReceiptTest.test_unverified_zero_diff_correction_passes_but_does_not_cover",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_changed_receipt_digest_fails tests.test_evidence_receipts.EvidenceReceiptTest.test_exact_coverage_passes_receipt_json_is_excluded_and_later_change_fails tests.test_evidence_receipts.EvidenceReceiptTest.test_non_ancestor_base_or_subject_fails tests.test_evidence_receipts.EvidenceReceiptTest.test_validator_accepts_present_and_deleted_paths",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_cli_requires_complete_coverage_flag_set tests.test_evidence_receipts.EvidenceReceiptTest.test_generator_creates_valid_two_commit_receipt tests.test_evidence_receipts.EvidenceReceiptTest.test_non_ascii_repository_path_round_trips_through_nul_diff tests.test_evidence_receipts.EvidenceReceiptTest.test_workflows_are_stable_read_only_and_do_not_execute_claimant_commands",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts.EvidenceReceiptTest.test_command_result_and_exit_code_are_consistent_for_corrections tests.test_evidence_receipts.EvidenceReceiptTest.test_generator_records_but_never_executes_verification_command tests.test_evidence_receipts.EvidenceReceiptTest.test_nul_diff_parser_rejects_malformed_non_utf8_and_unsafe_paths",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
         "command": "python3 scripts/validate_governed_decisions.py --repository Quirk-Systems/.github --root . --decisions .quirk/decisions",
         "result": "pass",
         "exit_code": 0
@@ -234,12 +269,12 @@
         "exit_code": 0
       }
     ],
-    "verified_at": "2027-01-01T10:31:19Z"
+    "verified_at": "2027-01-01T10:42:23Z"
   },
   "authority": {
     "admission_effect": "none",
     "authority_ref": null
   },
   "correction": null,
-  "receipt_sha256": "sha256:902b585f7d91b9d3fb80d876e75847d71a8960c5643cb82450a0d7873d7c7a2f"
+  "receipt_sha256": "sha256:06f754c3fedfe0411e5eb13dab9134d483d29eb6894daaadb7bec398c42e9851"
 }
