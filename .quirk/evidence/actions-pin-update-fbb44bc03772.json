@@ -1,0 +1,245 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.actions-pin-update.fbb44bc03772",
+  "repository": "Quirk-Systems/.github",
+  "status": "verified",
+  "subject": {
+    "base_commit": "141c1ccd1ac79c7c334f88f6937f4b9b372dd919",
+    "commit": "fbb44bc03772ae706f248634ff8c52d8c0393e07",
+    "changed_paths": [
+      ".github/workflows/agent-task-dispatch.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/dependency-review.yml",
+      ".github/workflows/governance-contracts.yml",
+      ".github/workflows/reusable-agent-task-contract.yml",
+      ".github/workflows/reusable-codeql.yml",
+      ".github/workflows/reusable-dependency-review.yml",
+      ".github/workflows/reusable-evidence-binding.yml",
+      ".github/workflows/reusable-pr-title-lint.yml",
+      ".github/workflows/reusable-sbom-provenance.yml",
+      ".github/workflows/reusable-validate.yml",
+      ".github/workflows/reusable-workflow-lint.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/workflow-lint.yml",
+      "tests/test_evidence_receipts.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.actions-pin-update.fbb44bc03772",
+      "claim_type": "evidence",
+      "authority_effect": "none",
+      "statement": "Applies the thirteen pinned GitHub Actions updates from Dependabot pull request 72 and moves the setup-python test pin to the same v7.1.0 commit. Each new pin was compared with its upstream release tag. Test modules ran one at a time, and tests.test_evidence_receipts ran as eight partitions covering all 31 tests. actionlint was not run. Hosted CI, execution by consumer repositories and merge approval are not established.",
+      "evidence_paths": [
+        ".github/workflows/agent-task-dispatch.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/dependency-review.yml",
+        ".github/workflows/governance-contracts.yml",
+        ".github/workflows/reusable-agent-task-contract.yml",
+        ".github/workflows/reusable-codeql.yml",
+        ".github/workflows/reusable-dependency-review.yml",
+        ".github/workflows/reusable-evidence-binding.yml",
+        ".github/workflows/reusable-pr-title-lint.yml",
+        ".github/workflows/reusable-sbom-provenance.yml",
+        ".github/workflows/reusable-validate.yml",
+        ".github/workflows/reusable-workflow-lint.yml",
+        ".github/workflows/scorecard.yml",
+        ".github/workflows/workflow-lint.yml",
+        "tests/test_evidence_receipts.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".github/workflows/agent-task-dispatch.yml",
+      "state": "present",
+      "git_blob": "a7aeb79db7c5ed38df9bff5d516a809529fe804f",
+      "sha256": "sha256:b209071c53190aaa718bf603ea634f1a555330a81a697cb45be1a74ae678051b"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "state": "present",
+      "git_blob": "c46065d77e5d28d9ba60b3074a70b5579ad9ccfd",
+      "sha256": "sha256:b6c10cb70491054a4f796187f89dae345f5302acde855d0c804f075a78143f1c"
+    },
+    {
+      "path": ".github/workflows/dependency-review.yml",
+      "state": "present",
+      "git_blob": "1e6f350432fea63cb787e52e22a161a5477135be",
+      "sha256": "sha256:2026ffdc3bac4a3696a6dce0351153eb85ed17a51e5748972e3f80818e7d79d5"
+    },
+    {
+      "path": ".github/workflows/governance-contracts.yml",
+      "state": "present",
+      "git_blob": "3e8536307b46ea102ae48163589467a45f4fdd4c",
+      "sha256": "sha256:5a192a89e8f2c6bd5e99789148cde5857c53a0618416fa192ec88a470d7f8b81"
+    },
+    {
+      "path": ".github/workflows/reusable-agent-task-contract.yml",
+      "state": "present",
+      "git_blob": "943bc7b8ac727c3fce4c8a65e2b40ad87506792f",
+      "sha256": "sha256:bd1c5f150c763ffbf6212fb354eefc4fb8cb93d0a8baf1de1e7d4aa13c67dc5e"
+    },
+    {
+      "path": ".github/workflows/reusable-codeql.yml",
+      "state": "present",
+      "git_blob": "dee73d9d36e6c3c206f6bff2154fc90a5d0c0e87",
+      "sha256": "sha256:14bd1137b091fbc849167ea813613a87d28f31d53d4cd9c42ae5b94762609b1e"
+    },
+    {
+      "path": ".github/workflows/reusable-dependency-review.yml",
+      "state": "present",
+      "git_blob": "2da062dbb426fabee6e1770bf3560c126fa9b7c4",
+      "sha256": "sha256:07ac4c8eb7a5b6a3e39cab7f1c871383d74558b72c2ce1ba49952b9de29db935"
+    },
+    {
+      "path": ".github/workflows/reusable-evidence-binding.yml",
+      "state": "present",
+      "git_blob": "52333459ba8824b2fbbbda6fdef4a284d7a5b643",
+      "sha256": "sha256:632e32dd3bae96c1406b91bd3a6a8dddd0f93705be000f817755a01a9ea47750"
+    },
+    {
+      "path": ".github/workflows/reusable-pr-title-lint.yml",
+      "state": "present",
+      "git_blob": "aaa64a69f9e4a2b8526116d03dc06737acb48eec",
+      "sha256": "sha256:8a96a5344750f5577707301b78f37feaf67003e3311ebf7b62c6cc99f4668497"
+    },
+    {
+      "path": ".github/workflows/reusable-sbom-provenance.yml",
+      "state": "present",
+      "git_blob": "8960e8cfbd60f4d1a6a9919cb045a1b0314a6342",
+      "sha256": "sha256:7ccf1406f5e5e11f71ca0290f1dc63d32d4f7cd8c78dcdefa13596ada0a06c14"
+    },
+    {
+      "path": ".github/workflows/reusable-validate.yml",
+      "state": "present",
+      "git_blob": "414297d5269654ce02cfd7458f10c7fea44b525d",
+      "sha256": "sha256:0bfee16dd678a73940e6c6266594c91bc755f05cee3655c2bf42305339c5f765"
+    },
+    {
+      "path": ".github/workflows/reusable-workflow-lint.yml",
+      "state": "present",
+      "git_blob": "690e7d07546d9bfc217d0feda52e8f2989e8436b",
+      "sha256": "sha256:eb116c5b011d72600efe64d44f0e1254acb11062e38db6f96aa7b323dea264ab"
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "state": "present",
+      "git_blob": "354906df4ced11a9b4878dbaf5a89ade8bc0de7b",
+      "sha256": "sha256:53f2eec24c4de7dfaa83d88e468e9cf9636300301c310415f570bd49dc827a42"
+    },
+    {
+      "path": ".github/workflows/workflow-lint.yml",
+      "state": "present",
+      "git_blob": "f1a996d7b267bdb636a74edf9fad18e53886aaa5",
+      "sha256": "sha256:2198a3237cdf0a7f49d59ed516bd76628105675a22c80bbb63cc3ceac1a053f4"
+    },
+    {
+      "path": "tests/test_evidence_receipts.py",
+      "state": "present",
+      "git_blob": "8c120e462516bf86eba5c7e47016476e5cbe01fd",
+      "sha256": "sha256:160dcba6925dcc72a27346b26c7c2925cdba06e4c17e42012f52aa421179e587"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python3 -m unittest tests.test_agent_assets",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_agent_tasks",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_design_tokens",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_evidence_receipts",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_governed_decisions",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_living_docs",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_maintenance_index",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_manifest",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_portfolio",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_quirk_workspace",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_schema_subset",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_templates",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_topology_contracts",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m unittest tests.test_workflow_pins",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 scripts/validate_governed_decisions.py --repository Quirk-Systems/.github --root . --decisions .quirk/decisions",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 scripts/validate_evidence_receipts.py --repository Quirk-Systems/.github --root . --receipts .quirk/evidence",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 scripts/validate_living_docs.py --strict",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "ruff check .",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2027-01-01T10:31:19Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:902b585f7d91b9d3fb80d876e75847d71a8960c5643cb82450a0d7873d7c7a2f"
+}
