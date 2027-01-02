@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Shared candidate for CodeRabbit organization defaults; this file alone configures
+# only this repository. Organization activation requires a separate provider action.
+inheritance: true
+reviews:
+  profile: chill
+  review_status: true
+  review_info: true
+  review_progress: true
+  commit_status: true
+  fail_commit_status: true
+  high_level_summary_in_walkthrough: true
+  suggested_labels: true
+  auto_apply_labels: false
+  suggested_reviewers: true
+  auto_assign_reviewers: false
+  auto_approvals:
+    enabled: false
+    approve_on_skipped_review: false
+    allow_author_approval: false
+    max_merge_risk: low
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 3
+    drafts: false
+  merge_risk_instructions: |
+    Treat authorization, privacy, cross-repository access, persistence, migrations,
+    dependency security, CI, evidence validators, release and review policy as
+    elevated risk. Identify the exact changed behavior and evidence gaps.
+    A passing check, generated summary, actor identity, or small diff alone
+    does not establish safety, review completion, or merge authority.
+  high_level_summary_instructions: |
+    Separate implemented changes from proposed work, checks observed from checks
+    not run, and review results from admission, merge, release, deployment and
+    publication. Do not present a review as an execution receipt.
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Prioritize actionable correctness, security, integrity and regressions.
+        Identify a concrete failure condition and a minimal useful verification.
+        Do not infer behavior or authority from labels, names or generated output.
+        Do not expose confidential context from other repositories in public
+        findings; use only permitted sources and respect repository visibility.
+    - path: ".github/workflows/**"
+      instructions: |
+        Check least privilege, full-SHA action pins, untrusted pull-request inputs,
+        expression interpolation, secrets, provenance, skipped checks and bypasses.
+        Distinguish runner outages from implementation failures; never weaken
+        verification to obtain a passing status.
+    - path: ".quirk/**"
+      instructions: |
+        Check exact repository/base/head/path identity, digest and receipt validity,
+        freshness, registry meanings, fail-closed behavior and separate authority.
+        Reject claims of enforcement or successful effects based only on file presence.
+    - path: "docs/**"
+      instructions: |
+        Verify statements against the relevant repository evidence and declared
+        scope. Flag stale status, unsupported authority, misleading deployment or
+        publication claims and public/private classification errors. Preserve
+        existing canonical meanings and source links.
+    - path: "**/AGENTS.md"
+      instructions: |
+        Check instruction precedence, least authority, scoped permissions, data
+        boundaries, verification and explicit stop conditions. Reject instructions
+        that let a capability self-authorize, expand permissions, or fabricate proof.
+    - path: "**/{package.json,bun.lock,bun.lockb,package-lock.json,pnpm-lock.yaml,yarn.lock,pyproject.toml,requirements*.txt,Cargo.toml,Cargo.lock}"
+      instructions: |
+        Check dependency and lockfile consistency, security advisories, alias or
+        transitive bypasses, toolchain compatibility and focused regression evidence.
+    - path: "**/{.coderabbit.yaml,.coderabbit.config.ts}"
+      instructions: |
+        Check schema, configuration resolution and inheritance, review coverage,
+        approval safeguards, rate limits, public/private scope and required checks.
+        Do not equate a successful or skipped review status with merge authority.
+chat:
+  auto_reply: false
